@@ -176,11 +176,7 @@ export class ApiKabumComponent implements OnInit{
 
   }
 
-  navegarParaProductMain(produto: any) {
-    this.dadosService.registerProductVisit(produto.idProduct).subscribe({
-      error: error => console.error('Erro ao registrar visita:', error)
-    });
-
+  navegarParaProductMain(produto: { name_Product: string }) {
       window.scrollTo(0, 0);
       this.dadosService.changeProductMainName(produto.name_Product)
      

@@ -34,6 +34,7 @@ class NavigationHostComponent {}
       providers: [{ provide: KabumServiceService, useValue: {
         getDados: () => of(products), getDadosImages: () => of([]), getDadosDepartments: () => of([]),
         command$: EMPTY, offerTime2$: EMPTY, offerTime3$: EMPTY,
+        registerProductVisit: jasmine.createSpy().and.returnValue(of(undefined)),
         accountant_Time2() {}, accountant_Time3() {}
       } }],
       schemas: [CUSTOM_ELEMENTS_SCHEMA]

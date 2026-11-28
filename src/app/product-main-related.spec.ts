@@ -2,7 +2,8 @@ import { CommonModule } from '@angular/common';
 import { ApplicationRef, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import { EMPTY, Subject } from 'rxjs';
+import { RouterTestingModule } from '@angular/router/testing';
+import { EMPTY, of, Subject } from 'rxjs';
 import { ProductMainComponent } from './components/product_Page/product-main/product-main.component';
 import { KabumServiceService } from './services/kabum-service.service';
 
@@ -36,12 +37,13 @@ describe('Produtos relacionados do ProductMain', () => {
     service = {
       getDados: () => products.asObservable(), getDadosImages: () => images.asObservable(),
       getDadosDepartments: () => departments.asObservable(), command$: EMPTY, offerTime2$: EMPTY, offerTime3$: EMPTY,
+      registerProductVisit: jasmine.createSpy().and.returnValue(of(undefined)),
       accountant_Time2: jasmine.createSpy(), accountant_Time3: jasmine.createSpy(),
       changeProductMainName: jasmine.createSpy()
     };
     factory = spyOn(ProductMainComponent.prototype as any, 'createRelatedSwiper').and.callThrough();
     await TestBed.configureTestingModule({
-      declarations: [ProductMainComponent], imports: [CommonModule], schemas: [CUSTOM_ELEMENTS_SCHEMA],
+      declarations: [ProductMainComponent], imports: [CommonModule, RouterTestingModule], schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: [
         { provide: KabumServiceService, useValue: service },
         { provide: ActivatedRoute, useValue: { params: params.asObservable() } }

@@ -2,8 +2,8 @@ import { DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Component, OnInit, ElementRef,QueryList, OnDestroy, ViewChildren, ViewChild, NgZone, Injector, afterNextRender, AfterRenderRef, AfterRenderPhase} from '@angular/core';
 import { KabumServiceService } from '../../../services/kabum-service.service';
-import { Subject, Subscription, takeUntil } from 'rxjs';
-import { ActivatedRoute } from '@angular/router';
+import { Subject, Subscription, distinctUntilChanged, map, take, takeUntil } from 'rxjs';
+import { ActivatedRoute, NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
 import { resolveCatalogName } from '../../../routing/catalog-route';
 declare function swiperProductMain(): any;
 import Swiper from 'swiper';
@@ -20,6 +20,9 @@ export class ProductMainComponent implements OnInit, OnDestroy{
   private readonly productChanged = new Subject<void>();
   private readonly injector = inject(Injector);
   private viewInitialization?: AfterRenderRef;
+  private readonly router = inject(Router);
+  private visitRender?: AfterRenderRef;
+  private opening?: { version: number; productId: number; attempted: boolean };
   private loadVersion = 0;
   private destroyed = false;
   private siblingsReady = false;
@@ -58,9 +61,24 @@ export class ProductMainComponent implements OnInit, OnDestroy{
 
   ngOnInit(): void {
 
-    this.route.params.pipe(takeUntilDestroyed(this.visibilityDestroyRef)).subscribe(params => {
+    this.router.events.pipe(takeUntilDestroyed(this.visibilityDestroyRef)).subscribe(event => {
+      if (event instanceof NavigationStart) {
+        this.visitRender?.destroy();
+        this.visitRender = undefined;
+      } else if (event instanceof NavigationEnd || event instanceof NavigationCancel || event instanceof NavigationError) {
+        this.scheduleOpeningVisit();
+      }
+    });
+
+    this.route.params.pipe(
+      map(params => params['productName'] || ''),
+      distinctUntilChanged(),
+      takeUntilDestroyed(this.visibilityDestroyRef)
+    ).subscribe(name => {
       this.productChanged.next();
       this.loadVersion++;
+      this.opening = undefined;
+      this.cancelOpeningVisit();
       this.resetProductView();
       this.produto = undefined;
       this.images_Product = [];
@@ -71,7 +89,6 @@ export class ProductMainComponent implements OnInit, OnDestroy{
       this.siblingsList = []
       this.imageSinbling = [];
       this.actual_Url = ''
-      const name = params['productName'] || '';
 
       this.getDadosProductAll(name);
     });
@@ -175,6 +192,8 @@ export class ProductMainComponent implements OnInit, OnDestroy{
   
   ngOnDestroy(): void {
     this.destroyed = true;
+    this.cancelOpeningVisit();
+    this.opening = undefined;
     this.loadVersion++;
     this.productChanged.next();
     this.productChanged.complete();
@@ -190,7 +209,7 @@ export class ProductMainComponent implements OnInit, OnDestroy{
   }
 
   getDadosProductAll(name: string){
-    this.productAll.getDados().pipe(takeUntil(this.productChanged), takeUntilDestroyed(this.visibilityDestroyRef)).subscribe(
+    this.productAll.getDados().pipe(take(1), takeUntil(this.productChanged), takeUntilDestroyed(this.visibilityDestroyRef)).subscribe(
       (data: any[]) => {
         this.dadosProductAll = data;
 
@@ -201,6 +220,12 @@ export class ProductMainComponent implements OnInit, OnDestroy{
           return;
         }
 
+        const productId: unknown = this.produto.idProduct;
+        if (!this.opening && typeof productId === 'number' && Number.isInteger(productId)
+          && productId >= -2147483648 && productId <= 2147483647) {
+          this.opening = { version: this.loadVersion, productId, attempted: false };
+        }
+        this.scheduleOpeningVisit();
         this.getDadosServiceImages();
 
       },
@@ -209,6 +234,27 @@ export class ProductMainComponent implements OnInit, OnDestroy{
       }
     );
 
+  }
+
+  private cancelOpeningVisit(): void {
+    this.visitRender?.destroy();
+    this.visitRender = undefined;
+  }
+
+  private scheduleOpeningVisit(): void {
+    this.cancelOpeningVisit();
+    const opening = this.opening;
+    if (this.destroyed || !opening || opening.attempted) { return; }
+    this.visitRender = afterNextRender(() => {
+      this.visitRender = undefined;
+      if (this.destroyed || this.opening !== opening || opening.version !== this.loadVersion
+        || opening.attempted || this.router.getCurrentNavigation()
+        || this.produto?.idProduct !== opening.productId
+        || !this.elementRef.nativeElement.isConnected
+        || !this.elementRef.nativeElement.querySelector('.product_Box')) { return; }
+      opening.attempted = true;
+      this.productAll.registerProductVisit(opening.productId).pipe(take(1)).subscribe({ error: () => {} });
+    }, { injector: this.injector, phase: AfterRenderPhase.Read });
   }
 
   private scheduleViewInitialization(): void {

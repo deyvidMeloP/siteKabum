@@ -264,7 +264,7 @@ describe('Ciclo de vida do BannerPair', () => {
   it('mantém as navegações por departamento e produto', fakeAsync(() => {
     load(); fixture.componentInstance.NavigationPage('HARDWARE'); expect(service.changeFilterName).toHaveBeenCalledOnceWith('HARDWARE');
     fixture.componentInstance.navegarParaProductMain(products(1)[0]);
-    expect(service.registerProductVisit).toHaveBeenCalledOnceWith(1); expect(service.changeProductMainName).toHaveBeenCalledOnceWith('Produto 1');
+    expect(service.registerProductVisit).not.toHaveBeenCalled(); expect(service.changeProductMainName).toHaveBeenCalledOnceWith('Produto 1');
   }));
 });
 

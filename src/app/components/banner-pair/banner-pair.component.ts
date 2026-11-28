@@ -402,11 +402,7 @@ export class BannerPairComponent implements OnInit, AfterViewInit, OnDestroy {
 
   }
 
-  navegarParaProductMain(produto: any) {
-    this.dadosService.registerProductVisit(produto.idProduct).subscribe({
-      error: error => console.error('Erro ao registrar visita:', error)
-    });
-
+  navegarParaProductMain(produto: { name_Product: string }) {
     const name: string = produto.name_Product
     this.stateService.changeProductMainName(name)
     window.scrollTo(0, 0);

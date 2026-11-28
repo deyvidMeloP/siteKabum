@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, CUSTOM_ELEMENTS_SCHEMA, NgZone } from '@angular/core';
+import { ApplicationRef, Component, CUSTOM_ELEMENTS_SCHEMA, NgZone } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpClient } from '@angular/common/http';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
@@ -133,6 +133,13 @@ describe('Navegação real e snapshots com nomes especiais', () => {
       for (const request of pending) { request.flush(data[request.request.url.split('/').pop()!] ?? []); }
     }
     fixture.detectChanges();
+    TestBed.inject(ApplicationRef).tick();
+    for (const request of http.match(request => request.method === 'POST')) {
+      const product = productComponent().produto;
+      expect(request.request.url).toMatch(new RegExp('/api/products/' + product.idProduct + '/visits$'));
+      expect(request.request.body).toBeNull();
+      request.flush(null, { status: 204, statusText: 'No Content' });
+    }
   }
   async function go(commands: any[]): Promise<void> { await router.navigate(commands); settle(); }
   async function address(url: string): Promise<void> { await router.navigateByUrl(url); settle(); }
