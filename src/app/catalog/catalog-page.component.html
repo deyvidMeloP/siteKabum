@@ -1,0 +1,42 @@
+@if (store.view$ | async; as view) {
+ <main class="catalog-page">
+  <nav class="breadcrumbs" aria-label="Caminho da categoria"><a routerLink="/catalog">Catálogo</a>@for (node of view.breadcrumbs; track node.id) { <span aria-hidden="true">/</span><a routerLink="/catalog" [queryParams]="{categoryId: node.id}">{{ node.name }}</a> }</nav>
+  <div class="page-heading"><div><span class="eyebrow">ENCONTRE SEU PRÓXIMO UPGRADE</span><h1>{{ view.breadcrumbs.at(-1)?.name ?? 'Todos os produtos' }}</h1><p>Categorias e filtros para encontrar o produto certo.</p></div><button class="filter-toggle" type="button" aria-controls="catalog-filters" [attr.aria-expanded]="filtersOpen" (click)="filtersOpen = true">Filtros e categorias</button></div>
+  @if (view.search.notice) { <p class="notice" role="status">{{ view.search.notice }}</p> }
+  <div class="catalog-columns">
+   @if (filtersOpen && isMobile) { <button class="overlay" type="button" aria-label="Fechar filtros" (click)="filtersOpen = false"></button> }
+   @if (isMobile) { @if (filtersOpen) {
+    <aside id="catalog-filters" class="mobile-open" role="dialog" aria-modal="true" aria-label="Filtros e categorias" cdkTrapFocus [cdkTrapFocusAutoCapture]="true" (keydown.escape)="filtersOpen = false"><ng-container *ngTemplateOutlet="filtersPanel"></ng-container></aside>
+   } } @else {
+    <aside id="catalog-filters" aria-label="Filtros e categorias"><ng-container *ngTemplateOutlet="filtersPanel"></ng-container></aside>
+   }
+   <ng-template #filtersPanel>
+    <div class="mobile-panel-heading"><strong>Filtros e categorias</strong><button type="button" cdkFocusInitial aria-label="Fechar filtros" (click)="filtersOpen = false">✕</button></div>
+    <button type="button" class="clear-all" (click)="store.clear()">LIMPAR FILTROS</button>
+    <h2 class="section-title">Categorias</h2>
+    @if (view.categories.status === 'ready') { <app-catalog-tree [nodes]="view.categories.nodes" [selected]="view.search.state.categoryId"></app-catalog-tree> }
+    @else if (view.categories.status === 'error') { <p role="alert">{{ view.categories.error }}</p><button type="button" (click)="store.retry()">Tentar novamente</button> }
+    @else { <p role="status">Carregando categorias…</p> }
+    <label class="descendants"><input type="checkbox" [checked]="view.search.state.includeDescendants" (change)="descendants($event)">Incluir categorias descendentes</label>
+    <section class="availability"><h2 class="section-title">Disponibilidade</h2><select aria-label="Disponibilidade" [ngModel]="view.search.state.availability ?? ''" (change)="availability($event)"><option value="">Todos os produtos</option><option value="in-stock">Em estoque</option><option value="out-of-stock">Indisponível</option><option value="unknown">Estoque não informado</option></select></section>
+    @if (view.search.page; as page) {
+     <section class="price-filter" data-facet="price"><h2 class="section-title">Preço à vista</h2><app-catalog-range label="preço" [scale]="2" [nonnegative]="true" [minimum]="page.priceBounds.minimum" [maximum]="page.priceBounds.maximum" [selectedMinimum]="view.search.state.minPrice" [selectedMaximum]="view.search.state.maxPrice" (applied)="store.price($event)"></app-catalog-range></section>
+     @for (facet of page.facets; track facet.source === 'manufacturer' ? 'manufacturer' : facet.attributeId) {
+      <app-catalog-facet [facet]="facet" [state]="view.search.state" (toggled)="toggleFacet($event)" (cleared)="facet.source === 'manufacturer' ? store.clearManufacturers() : store.clearAttribute(facet.attributeId)" (rangeChanged)="facet.source === 'attribute' && store.range(facet.attributeId, $event)"></app-catalog-facet>
+     }
+    } @else if (view.search.status === 'loading') { <p role="status">Carregando filtros…</p> }
+    <button type="button" class="show-results" (click)="filtersOpen = false">Ver resultados</button>
+      </ng-template>
+   <section class="results" [attr.aria-busy]="view.search.status === 'loading'" aria-label="Resultados do catálogo">
+    <div class="toolbar"><p class="total" role="status">{{ view.search.page ? view.search.page.totalElements + ' produtos encontrados' : view.search.status === 'loading' ? 'Consultando catálogo…' : 'Consulta indisponível' }}</p><label>Ordenar por<select aria-label="Ordenar produtos" [ngModel]="view.search.state.sort" (change)="sort($event)"><option value="id">ID</option><option value="price_asc">Menor preço</option><option value="price_desc">Maior preço</option><option value="visits_desc">Mais visitados</option></select></label><label>Por página<select aria-label="Produtos por página" [ngModel]="view.search.state.size" (change)="size($event)">@if (!pageSizes.includes(view.search.state.size)) { <option [value]="view.search.state.size">{{ view.search.state.size }}</option> }@for (size of pageSizes; track size) { <option [value]="size">{{ size }}</option> }</select></label></div>
+    @if (view.search.status === 'loading') { <div class="status-panel" role="status"><span class="loading-mark" aria-hidden="true"></span><h2>Buscando produtos</h2><p>Aguarde um instante.</p></div> }
+    @else if (view.search.status === 'error') { <div class="status-panel error" role="alert"><h2>Não foi possível carregar o catálogo</h2><p>{{ view.search.error }}</p><button class="primary" type="button" (click)="store.retry()">Tentar novamente</button><button type="button" (click)="store.clear()">Limpar filtros</button></div> }
+    @else { @if (view.search.page; as page) {
+     @if (!page.content.length) { <div class="status-panel"><h2>Nenhum produto nesta página</h2><p>Revise os filtros ou retorne à primeira página.</p><button class="primary" type="button" (click)="store.clear()">Limpar filtros</button>@if (view.search.state.page > 0) { <button type="button" (click)="goToPage(0)">Primeira página</button> }</div> }
+     <div class="product-grid">@for (product of page.content; track product.id) { <app-catalog-card [product]="product" [query]="query(view.search.state)"></app-catalog-card> }</div>
+     <nav class="pagination" aria-label="Paginação"><button type="button" [disabled]="page.page === 0" (click)="goToPage(view.search.state.page - 1)">Anterior</button><span>Página {{ page.page + 1 }} de {{ page.totalPages || 1 }}</span><button type="button" [disabled]="page.page + 1 >= page.totalPages" (click)="goToPage(view.search.state.page + 1)">Próxima</button></nav>
+    } }
+   </section>
+  </div>
+ </main>
+}
