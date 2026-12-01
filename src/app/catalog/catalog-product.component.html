@@ -1,0 +1,17 @@
+@if (view$ | async; as view) {
+ <main class="product-page"><a class="back-link" routerLink="/catalog" [queryParams]="view.query">← Voltar aos resultados</a>
+ @if (view.product.status === 'loading') { <section class="status" role="status"><h1>Carregando produto…</h1></section> }
+ @else if (view.product.status === 'error') { <section class="status" role="alert"><h1>Produto indisponível</h1><p>{{ view.product.error }}</p><button type="button" (click)="retry()">Tentar novamente</button></section> }
+ @else { @if (view.product.detail; as detail) {
+  <article #detailRoot [attr.data-catalog-product-id]="detail.product.id">
+   <nav class="product-categories" aria-label="Categorias do produto">@for (category of detail.categories; track category.id) { <a routerLink="/catalog" [queryParams]="{categoryId: category.id}">{{ category.name }}</a> }</nav>
+   <div class="product-overview"><div class="gallery">
+    @if (detail.images.length) { <img class="main-image" [src]="selectedImage || detail.images[0].url" [alt]="detail.product.name" width="640" height="420"><div class="thumbnails">@for (image of detail.images; track image.url) { <button type="button" [attr.aria-label]="'Ver imagem ' + ($index + 1)" [attr.aria-pressed]="(selectedImage || detail.images[0].url) === image.url" (click)="selectedImage = image.url"><img [src]="image.url" alt="" width="64" height="64"></button> }</div> }
+    @else { <div class="no-image">Imagem indisponível</div> }
+   </div><section class="product-info"><span class="maker">{{ detail.product.manufacturer?.name }}</span><h1>{{ detail.product.name }}</h1><p class="identifier">Código do produto: {{ detail.product.id }}</p><p class="availability">{{ detail.product.availability === 'in-stock' ? 'Em estoque' : detail.product.availability === 'out-of-stock' ? 'Indisponível' : 'Estoque não informado' }}</p><strong class="price">{{ detail.product.advertisedPrice.amount | catalogMoney }}</strong><p>Preço principal à vista</p></section></div>
+   @if (detail.attributes.length) { <section class="attributes"><h2>Características</h2><dl>@for (attribute of detail.attributes; track attribute.attributeId) { <dt>{{ attribute.name }}</dt><dd>@if (attribute.type === 'enum') { @for (value of attribute.values; track value.optionId) { <span>{{ value.label }}{{ $last ? '' : ', ' }}</span> } }@else { {{ attribute.value }} @if (attribute.type === 'number') { {{ attribute.unit }} } }</dd> }</dl></section> }
+  </article>
+  <section class="related"><h2>Produtos relacionados</h2>@if (view.related.error) { <p role="alert">{{ view.related.error }}</p><button type="button" (click)="retryRelated()">Tentar novamente</button> }@else if (!view.related.products.length) { <p>Nenhum relacionado disponível.</p> }<div class="related-grid">@for (product of view.related.products; track product.id) { <app-catalog-card [product]="product" [query]="view.query"></app-catalog-card> }</div></section>
+ } }
+ </main>
+}
