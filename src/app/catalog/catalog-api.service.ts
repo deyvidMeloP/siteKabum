@@ -1,0 +1,60 @@
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable, defer, map, shareReplay, throwError } from 'rxjs';
+import { API_ORIGIN, createApiBaseUrl } from '../services/api-configuration';
+import { CategoryNode, CategoryDetail, FilterState, ProductPage, ProductDetail, ProductCard, FacetResponse } from './catalog-contracts';
+import { EXPERIMENTAL_CATALOG } from './catalog-access';
+import { catalogQuery } from './catalog-query';
+import { validCategories, validCategory, validPage, validDetail, validProducts, validFacets } from './catalog-validation';
+export class CatalogProtocolError extends Error {
+}
+@Injectable({ providedIn: 'root' })
+export class CatalogApiService {
+    private readonly http = inject(HttpClient);
+    private readonly enabled = inject(EXPERIMENTAL_CATALOG);
+    private readonly base = createApiBaseUrl(inject(API_ORIGIN));
+    private readonly tree$ = defer(() => this.read('/categories', validCategories)).pipe(shareReplay({ bufferSize: 1, refCount: true }));
+    categories(): Observable<CategoryNode[]> {
+        return this.tree$;
+    }
+    category(id: number): Observable<CategoryDetail> {
+        return this.read('/categories/' + id, validCategory);
+    }
+    product(id: number): Observable<ProductDetail> {
+        return this.read('/products/' + id, validDetail);
+    }
+    related(id: number): Observable<ProductCard[]> {
+        return this.read('/products/' + id + '/related', validProducts);
+    }
+    search(state: FilterState): Observable<ProductPage> {
+        return this.read('/products', validPage, new HttpParams({ fromObject: { ...catalogQuery(state), includeFacets: 'true' } }));
+    }
+    facets(id: number, state: FilterState): Observable<FacetResponse> {
+        const params = catalogQuery({ ...state, categoryId: null });
+        return this.read('/categories/' + id + '/facets', validFacets, new HttpParams({ fromObject: params }));
+    }
+    registerVisit(id: number): Observable<void> {
+        return this.enabled ? this.http.post<void>(this.base + '/products/' + id + '/visits', null) : throwError(() => new Error('Catálogo experimental desativado.'));
+    }
+    private read<T>(path: string, valid: (value: unknown) => value is T, params = new HttpParams()): Observable<T> {
+        if (!this.enabled)
+            return throwError(() => new Error('Catálogo experimental desativado.'));
+        return this.http.get<unknown>(this.base + '/catalog' + path, { params }).pipe(map(value => {
+            if (!valid(value))
+                throw new CatalogProtocolError('A API retornou dados de catálogo inválidos.');
+            return value;
+        }));
+    }
+}
+export function catalogError(error: unknown): string {
+    if (error instanceof CatalogProtocolError)
+        return error.message;
+    if (error instanceof HttpErrorResponse) {
+        if (error.status === 404)
+            return 'Categoria ou produto não encontrado no catálogo experimental.';
+        if (error.status === 400)
+            return 'Os filtros informados não estão disponíveis neste contexto. Limpe os filtros ou altere a URL.';
+        return 'Não foi possível consultar a API experimental. Verifique o servidor local e tente novamente.';
+    }
+    return error instanceof Error ? error.message : 'Não foi possível carregar o catálogo.';
+}
