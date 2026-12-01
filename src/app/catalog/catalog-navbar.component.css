@@ -1,0 +1,33 @@
+:host { display: block; font-family: Arial, sans-serif; }
+.catalog-navbar { color: #fff; background: #0060b1; }
+.header-main { display: flex; align-items: center; gap: 28px; max-width: 1440px; min-height: 105px; padding: 14px 30px; margin: auto; box-sizing: border-box; }
+.brand { display: flex; flex-shrink: 0; }
+.brand img { object-fit: contain; max-width: 100%; }
+.hamburger { display: none; }
+button, input, a { font: inherit; }
+button { cursor: pointer; }
+.category-search { flex: 1; min-width: 0; margin: 0; }
+.category-search label { display: block; font-size: 11px; color: #fff; margin-bottom: 3px; }
+.category-search > div { display: flex; background: white; border-radius: 5px; overflow: hidden; }
+input { flex: 1; min-width: 0; padding: 11px 14px; border: 0; color: #42464d; background: white; font-size: 14px; }
+.category-search button { width: 44px; border: 0; background: #fff; color: #c54c00; font-size: 28px; }
+.legacy-search { color: #fff; display: inline-block; font-size: 11px; margin-top: 4px; }
+.account, .cart { display: flex; align-items: center; gap: 9px; font-size: 12px; }
+.account > span { font-size: 35px; }
+small { display: block; font-size: 10px; margin-top: 3px; }
+.cart { background: transparent; border: 0; color: #d8e3ef; cursor: default; }
+.shortcut-bar { display: flex; align-items: stretch; justify-content: center; flex-wrap: wrap; background: #ff6500; min-height: 34px; }
+.shortcut-bar a, .shortcut-bar button, .experimental { padding: 10px 20px; font-size: 12px; font-weight: 700; color: white; text-decoration: none; border: 0; line-height: 1.5; }
+.departments-toggle { background: #d94d0b; }
+.departments-toggle span { margin-left: 14px; }
+.shortcut-bar a:hover { background: #d94d0b; }
+.experimental { font-size: 10px; font-weight: 400; align-self: center; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #ffb37b; outline-offset: -3px; }
+@media (max-width: 1020px) {
+    .header-main { padding: 14px 18px; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+    .brand img { width: 110px; height: 38px; }
+    .hamburger { display: block; padding: 4px; color: white; background: transparent; border: 0; font-size: 28px; line-height: 1; }
+    .category-search { order: 4; flex-basis: 100%; }
+    .account, .cart span, .departments-toggle, .experimental { display: none; }
+    .shortcut-bar a { padding: 9px 12px; font-size: 10px; }
+}

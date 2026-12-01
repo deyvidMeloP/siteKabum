@@ -1,0 +1,23 @@
+@if (categories$ | async; as categories) {
+    <header class="catalog-navbar">
+        <div class="header-main">
+            <button #hamburger class="hamburger" type="button" aria-label="Abrir departamentos" aria-haspopup="dialog" [attr.aria-expanded]="menuOpen" (click)="open(hamburger)"><span aria-hidden="true">☰</span></button>
+            <a class="brand" routerLink="/home" aria-label="Kabum, Home"><img src="https://static.kabum.com.br/conteudo/icons/logo.svg" alt="KaBuM!" width="150" height="50"></a>
+            <form class="category-search" (submit)="search($event, searchButton)">
+                <label for="navbar-category-search">Buscar categorias</label>
+                <div><input id="navbar-category-search" type="search" [formControl]="query" placeholder="Encontre uma categoria" autocomplete="off"><button #searchButton type="submit" aria-label="Buscar categorias">⌕</button></div>
+                <a class="legacy-search" routerLink="/home">Busca de produtos na Home</a>
+            </form>
+            <div class="account"><span aria-hidden="true">♙</span><div>Minha conta<small>Indisponível</small></div></div>
+            <button class="cart" type="button" disabled aria-label="Carrinho indisponível"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4m10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4M1 2v2h2l3 9-1 2c-1 2 0 3 2 3h13v-2H7l1-2h9l5-9H5L4 2z"/></svg><span>Carrinho<small>Indisponível</small></span></button>
+        </div>
+        <nav class="shortcut-bar" aria-label="Navegação do catálogo">
+            <button #departments type="button" class="departments-toggle" aria-haspopup="dialog" [attr.aria-expanded]="menuOpen" (click)="open(departments)">DEPARTAMENTOS <span aria-hidden="true">⌄</span></button>
+            <a routerLink="/catalog">TODOS OS PRODUTOS</a>
+            <a routerLink="/catalog" [queryParams]="{sort: 'visits_desc'}">MAIS VISITADOS</a>
+            <a routerLink="/home">HOME</a>
+            <span class="experimental">CATÁLOGO EXPERIMENTAL</span>
+        </nav>
+    </header>
+    <app-catalog-category-menu [nodes]="categories.nodes" [status]="categories.status" [error]="categories.error" [selectedId]="selectedId" (retry)="retry()" (openChange)="menuOpen = $event"></app-catalog-category-menu>
+}
