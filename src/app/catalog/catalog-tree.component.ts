@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CategoryNode } from './catalog-contracts';
-import { categoryPath } from './catalog-filter.store';
+import { categoryPath } from './catalog-category-path';
 @Component({
     selector: 'app-catalog-tree', standalone: true, imports: [CommonModule, RouterLink], template: `
  <nav aria-label="Categorias do catálogo"><a routerLink="/catalog" [attr.aria-current]="selected === null ? 'page' : null">Todas as categorias</a>

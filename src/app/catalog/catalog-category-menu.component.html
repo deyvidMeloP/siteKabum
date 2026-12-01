@@ -1,0 +1,37 @@
+<dialog #dialog aria-labelledby="category-menu-heading" (cancel)="close()" (close)="finishClose()" (click)="dismiss($event)">
+    <section class="menu-panel">
+        <header>
+            <div><span>DEPARTAMENTOS</span><h2 #heading id="category-menu-heading" tabindex="-1">{{ current?.name ?? 'Todas as categorias' }}</h2></div>
+            <button type="button" class="close" aria-label="Fechar departamentos" (click)="close()">✕</button>
+        </header>
+        <div class="menu-tools">
+            <button type="button" (click)="back()" [disabled]="!path.length">← Voltar</button>
+            <button type="button" (click)="root()" [disabled]="!path.length && !term">Início</button>
+            <label>Buscar categoria<input type="search" [(ngModel)]="term" placeholder="Nome da categoria" autocomplete="off"></label>
+        </div>
+        <div class="menu-content">
+            @if (status === 'loading') { <p role="status">Carregando departamentos…</p> }
+            @else if (status === 'error') { <div role="alert"><p>{{ error }}</p><button type="button" (click)="retry.emit()">Tentar novamente</button></div> }
+            @else {
+                @if (term.trim()) {
+                    <p class="context" role="status">{{ matches.length }} categorias encontradas</p>
+                    <ul>@for (match of matches; track match.node.id) {
+                        <li><a routerLink="/catalog" [queryParams]="{ categoryId: match.node.id }" [attr.data-category-id]="match.node.id" (click)="close()"><strong>{{ match.node.name }}</strong><small>{{ match.trail || 'Departamento' }}</small></a>
+                            @if (match.node.children.length) { <button type="button" [attr.aria-label]="'Explorar ' + match.node.name" (click)="explore(match.node)">›</button> }
+                        </li>
+                    }</ul>
+                } @else {
+                    <nav class="context" aria-label="Contexto dos departamentos"><span>Departamentos</span>@for (node of path; track node.id) { <span aria-hidden="true">/</span><a routerLink="/catalog" [queryParams]="{categoryId: node.id}" (click)="close()">{{ node.name }}</a> }</nav>
+                    <a class="all-products" routerLink="/catalog" [queryParams]="current ? {categoryId: current.id} : {}" (click)="close()">{{ current ? 'Ver tudo de ' + current.name : 'Ver todos os produtos' }} →</a>
+                    @if (!nodes.length) { <p>Nenhum departamento disponível.</p> }
+                    <ul>@for (node of children; track node.id) {
+                        <li [class.selected]="node.id === selectedId"><a routerLink="/catalog" [queryParams]="{categoryId: node.id}" [attr.data-category-id]="node.id" [attr.aria-current]="node.id === selectedId ? 'page' : null" (click)="close()">{{ node.name }}</a>
+                            @if (node.children.length) { <button type="button" [attr.aria-label]="'Explorar ' + node.name" (click)="explore(node)">›</button> }
+                        </li>
+                    }</ul>
+                }
+            }
+        </div>
+        <footer><span>Catálogo experimental</span><a routerLink="/home" (click)="close()">Voltar à Home</a></footer>
+    </section>
+</dialog>

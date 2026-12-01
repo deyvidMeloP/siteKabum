@@ -4,6 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subject, catchError, combineLatest, distinctUntilChanged, map, of, shareReplay, startWith, switchMap, tap } from 'rxjs';
 import { CatalogApiService, catalogError } from './catalog-api.service';
 import { CategoryNode, FilterState, ProductPage } from './catalog-contracts';
+import { categoryPath } from './catalog-category-path';
+export { categoryPath } from './catalog-category-path';
 import { catalogQuery, defaultCatalogState, parseCatalogQuery, queryIsCanonical } from './catalog-query';
 export type SearchView = {
     status: 'loading' | 'ready' | 'error';
@@ -122,14 +124,4 @@ export class CatalogFilterStore {
 }
 function toggle(values: readonly number[], id: number): number[] {
     return values.includes(id) ? values.filter(value => value !== id) : [...values, id].sort((a, b) => a - b);
-}
-export function categoryPath(nodes: readonly CategoryNode[], id: number | null): CategoryNode[] {
-    const stack = nodes.map(node => ({ node, path: [node] }));
-    while (stack.length) {
-        const item = stack.pop()!;
-        if (item.node.id === id)
-            return item.path;
-        stack.push(...item.node.children.map(node => ({ node, path: [...item.path, node] })));
-    }
-    return [];
 }
