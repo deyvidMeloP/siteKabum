@@ -1,3 +1,4 @@
-<app-navbar></app-navbar>
+<app-navbar *ngIf="legacyChrome$ | async"></app-navbar>
+<a *ngIf="experimentalCatalog && (legacyChrome$ | async)" routerLink="/catalog" style="display:block;padding:14px;background:#073b63;color:white;text-align:center">Abrir catálogo experimental</a>
 <router-outlet></router-outlet>
-<app-footer></app-footer>
+<app-footer *ngIf="legacyChrome$ | async"></app-footer>

@@ -445,9 +445,15 @@ leave(){
   this.cont = 0
   this.contSection = 0
   this.contSubsection = 0
-  this.swiperSection.slideTo(0)
-  this.swiper.slideTo(0);
-  this.swiperParent.slideTo(0)
+  if (this.swiperSection && !this.swiperSection.destroyed) {
+    this.swiperSection.slideTo(0);
+  }
+  if (this.swiper && !this.swiper.destroyed) {
+    this.swiper.slideTo(0);
+  }
+  if (this.swiperParent && !this.swiperParent.destroyed) {
+    this.swiperParent.slideTo(0);
+  }
   clearInterval(this.intervalId)
 }
 
