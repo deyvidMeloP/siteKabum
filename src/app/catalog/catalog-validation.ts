@@ -1,5 +1,6 @@
 import { CategoryNode, CategoryDetail, ProductCard, ProductDetail, ProductPage, FacetResponse, Facet, FilterState, Price } from './catalog-contracts';
 import { decimal, positiveId } from './catalog-query';
+import { normalizeSearchText } from './catalog-search-text';
 type ObjectValue = Record<string, unknown>;
 const record = (v: unknown): v is ObjectValue => typeof v === 'object' && v !== null && !Array.isArray(v);
 const text = (v: unknown): v is string => typeof v === 'string';
@@ -48,13 +49,13 @@ export function validFacet(v: unknown): v is Facet {
     return v['type'] === 'number' && optionalText(v['unit']) && ['minimum', 'maximum', 'selectedMinimum', 'selectedMaximum'].every(key => nullableNumber(v[key])) && count(v['count']);
 }
 export function validFilter(v: unknown): v is FilterState {
-    return record(v) && (v['categoryId'] === null || id(v['categoryId'])) && typeof v['includeDescendants'] === 'boolean'
+    return record(v) && (v['q'] === undefined || text(v['q']) && !!v['q'] && normalizeSearchText(v['q']) === v['q']) && (v['categoryId'] === null || id(v['categoryId'])) && typeof v['includeDescendants'] === 'boolean'
         && Array.isArray(v['manufacturerIds']) && v['manufacturerIds'].every(id) && record(v['enumSelections'])
         && Object.entries(v['enumSelections']).every(([key, values]) => positiveId(key) !== undefined && Array.isArray(values) && values.length > 0 && values.every(id))
         && record(v['numericRanges']) && Object.entries(v['numericRanges']).every(([key, range]) => positiveId(key) !== undefined && record(range) && Object.keys(range).length > 0 && Object.entries(range).every(([field, bound]) => ['min', 'max'].includes(field) && numberText(bound)))
         && ['minPrice', 'maxPrice'].every(key => queryPrice(v[key]))
         && (v['availability'] === undefined || ['in-stock', 'out-of-stock', 'unknown'].includes(String(v['availability'])))
-        && ['id', 'price_asc', 'price_desc', 'visits_desc'].includes(String(v['sort'])) && count(v['page']) && count(v['size']) && Number(v['size']) >= 1 && Number(v['size']) <= 100;
+        && ['id', 'price_asc', 'price_desc', 'visits_desc', ...(v['q'] ? ['relevance'] : [])].includes(String(v['sort'])) && count(v['page']) && count(v['size']) && Number(v['size']) >= 1 && Number(v['size']) <= 100;
 }
 export const validPage = (v: unknown): v is ProductPage => record(v) && validProducts(v['content']) && count(v['page']) && count(v['size']) && Number(v['size']) >= 1 && Number(v['size']) <= 100 && count(v['totalElements']) && count(v['totalPages']) && text(v['sort']) && v['priceBasis'] === 'ADVERTISED_CASH' && record(v['priceBounds']) && nullableNumber(v['priceBounds']['minimum']) && nullableNumber(v['priceBounds']['maximum']) && validFilter(v['appliedFilters']) && Array.isArray(v['facets']) && v['facets'].every(validFacet);
 export const validFacets = (v: unknown): v is FacetResponse => record(v) && id(v['categoryId']) && count(v['totalElements']) && v['priceBasis'] === 'ADVERTISED_CASH' && v['countsMode'] === 'DISJUNCTIVE' && Array.isArray(v['facets']) && v['facets'].every(validFacet);

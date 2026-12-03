@@ -1,10 +1,11 @@
 import { ParamMap } from '@angular/router';
 import { FilterState } from './catalog-contracts';
+import { normalizeSearchText } from './catalog-search-text';
 export type CatalogQueryParams = Record<string, string | string[]>;
 export const defaultCatalogState = (): FilterState => ({
     categoryId: null, includeDescendants: true, manufacturerIds: [], enumSelections: {}, numericRanges: {}, sort: 'id', page: 0, size: 24
 });
-const parameters = new Set(['categoryId', 'includeDescendants', 'manufacturerId', 'facets', 'ranges', 'minPrice', 'maxPrice', 'availability', 'sort', 'page', 'size']);
+const parameters = new Set(['q', 'categoryId', 'includeDescendants', 'manufacturerId', 'facets', 'ranges', 'minPrice', 'maxPrice', 'availability', 'sort', 'page', 'size']);
 export function positiveId(value: string | null): number | undefined {
     return value !== null && /^[1-9][0-9]{0,9}$/.test(value) && Number(value) <= 2147483647 ? Number(value) : undefined;
 }
@@ -52,6 +53,13 @@ export function parseCatalogQuery(map: ParamMap): {
     state.categoryId = positiveId(scalar('categoryId')) ?? null;
     if (map.has('categoryId') && state.categoryId === null)
         invalid('categoryId');
+    const rawQuery = scalar('q');
+    if (rawQuery !== null) {
+        const q = normalizeSearchText(rawQuery);
+        if (q === undefined) invalid('q');
+        else if (q) state.q = q;
+    }
+    state.sort = state.q ? 'relevance' : 'id';
     const descendants = scalar('includeDescendants');
     if (descendants !== null && !['true', 'false'].includes(descendants))
         invalid('includeDescendants');
@@ -130,7 +138,7 @@ export function parseCatalogQuery(map: ParamMap): {
     else if (availability !== null)
         invalid('availability');
     const sort = scalar('sort');
-    if (sort === 'id' || sort === 'price_asc' || sort === 'price_desc' || sort === 'visits_desc')
+    if (sort === 'id' || sort === 'price_asc' || sort === 'price_desc' || sort === 'visits_desc' || sort === 'relevance' && !!state.q)
         state.sort = sort;
     else if (sort !== null)
         invalid('sort');
@@ -150,6 +158,7 @@ export function parseCatalogQuery(map: ParamMap): {
 }
 export function catalogQuery(state: FilterState): CatalogQueryParams {
     const params: CatalogQueryParams = {};
+    if (state.q) params['q'] = state.q;
     if (state.categoryId !== null)
         params['categoryId'] = String(state.categoryId);
     if (!state.includeDescendants)
@@ -166,7 +175,7 @@ export function catalogQuery(state: FilterState): CatalogQueryParams {
         params['maxPrice'] = state.maxPrice;
     if (state.availability)
         params['availability'] = state.availability;
-    if (state.sort !== 'id')
+    if (state.sort !== (state.q ? 'relevance' : 'id'))
         params['sort'] = state.sort;
     if (state.page)
         params['page'] = String(state.page);

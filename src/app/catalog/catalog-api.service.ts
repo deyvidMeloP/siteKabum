@@ -5,6 +5,7 @@ import { API_ORIGIN, createApiBaseUrl } from '../services/api-configuration';
 import { CategoryNode, CategoryDetail, FilterState, ProductPage, ProductDetail, ProductCard, FacetResponse } from './catalog-contracts';
 import { EXPERIMENTAL_CATALOG } from './catalog-access';
 import { catalogQuery } from './catalog-query';
+import { normalizeSearchText } from './catalog-search-text';
 import { validCategories, validCategory, validPage, validDetail, validProducts, validFacets } from './catalog-validation';
 export class CatalogProtocolError extends Error {
 }
@@ -28,6 +29,13 @@ export class CatalogApiService {
     }
     search(state: FilterState): Observable<ProductPage> {
         return this.read('/products', validPage, new HttpParams({ fromObject: { ...catalogQuery(state), includeFacets: 'true' } }));
+    }
+    suggestions(q: string, limit = 6): Observable<ProductCard[]> {
+        const term = normalizeSearchText(q);
+        if (!term || [...term].length < 2 || !Number.isInteger(limit) || limit < 1 || limit > 8)
+            return throwError(() => new Error('Pesquisa ou limite de sugestões inválido.'));
+        return this.read('/products/suggestions', (value): value is ProductCard[] => validProducts(value) && value.length <= limit,
+            new HttpParams({ fromObject: { q: term, limit: String(limit) } }));
     }
     facets(id: number, state: FilterState): Observable<FacetResponse> {
         const params = catalogQuery({ ...state, categoryId: null });

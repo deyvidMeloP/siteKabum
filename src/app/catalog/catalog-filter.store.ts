@@ -116,9 +116,12 @@ export class CatalogFilterStore {
             ...s, page: 0, minPrice: range?.min, maxPrice: range?.max
         }));
     }
+    clearQuery(): void {
+        this.update(s => ({ ...s, q: undefined, page: 0, sort: s.sort === 'relevance' ? 'id' : s.sort }));
+    }
     clear(): void {
         this.update(s => ({
-            ...defaultCatalogState(), categoryId: s.categoryId, sort: s.sort, size: s.size
+            ...defaultCatalogState(), q: s.q, categoryId: s.categoryId, sort: s.sort, size: s.size
         }));
     }
 }
