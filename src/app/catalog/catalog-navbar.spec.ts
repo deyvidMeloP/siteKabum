@@ -50,19 +50,20 @@ describe('Navbar do catálogo experimental', () => {
     });
     it('trata submit nativo sem recarregar a página', () => {
         load();
-        fixture.componentInstance.query.setValue('Gamer');
-        const form: HTMLFormElement = fixture.nativeElement.querySelector('.category-search');
+        const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
+        fixture.componentInstance.productSearch!.query.setValue('Gamer', { emitEvent: false });
+        const form: HTMLFormElement = fixture.nativeElement.querySelector('app-catalog-product-search form');
         const event = new Event('submit', { bubbles: true, cancelable: true });
         form.dispatchEvent(event);
         expect(event.defaultPrevented).toBeTrue();
-        expect(fixture.componentInstance.menu!.term).toBe('Gamer');
-        expect(fixture.nativeElement.querySelector('dialog').open).toBeTrue();
+        expect(navigate).toHaveBeenCalledWith(['/catalog'], { queryParams: { q: 'Gamer' } });
+        expect(fixture.nativeElement.querySelector('dialog').open).toBeFalse();
         http.expectNone(() => true);
     });
     it('não consulta produtos para buscar categorias', () => {
         load();
-        fixture.componentInstance.query.setValue('Gamer');
-        fixture.componentInstance.open(trigger(), true);
+        fixture.componentInstance.open(trigger());
+        fixture.componentInstance.menu!.term = 'Gamer';
         expect(fixture.componentInstance.menu!.matches.map(x => x.node.id)).toEqual([211, 251]);
         http.expectNone(() => true);
     });
@@ -105,7 +106,7 @@ describe('Navbar do catálogo experimental', () => {
         load();
         expect(fixture.nativeElement.querySelector('.cart').disabled).toBeTrue();
         expect(fixture.nativeElement.querySelector('.account').textContent).toContain('Indisponível');
-        expect(fixture.nativeElement.querySelector('.legacy-search').getAttribute('href')).toBe('/home');
+        expect(fixture.nativeElement.querySelector('.category-toggle').textContent).toContain('BUSCAR CATEGORIAS');
     });
     it('usa links nativos para logo, produtos e ranking', () => {
         load();

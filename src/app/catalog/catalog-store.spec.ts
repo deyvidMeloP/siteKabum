@@ -117,4 +117,20 @@ describe('Store com URL como fonte de verdade', () => {
         expect(path.map(n => n.id)).toEqual([200, 210, 211]);
         expect(categoryPath(nodes, 999)).toEqual([]);
     });
+    it('limpa filtros preservando a pesquisa aplicada', () => {
+        params.next(convertToParamMap({q:'Aurora',categoryId:'110',facets:'{"20":[201]}',minPrice:'100',sort:'price_asc',page:'3'}));
+        store.clear();
+        expect(navigate.calls.mostRecent().args[1].queryParams).toEqual({q:'Aurora',categoryId:'110',sort:'price_asc'});
+    });
+    it('remove somente q e reinicia relevância sem apagar filtros', () => {
+        params.next(convertToParamMap({q:'Aurora',categoryId:'110',facets:'{"20":[201]}',page:'3'}));
+        store.clearQuery();
+        expect(navigate.calls.mostRecent().args[1].queryParams).toEqual({categoryId:'110',facets:'{"20":[201]}'});
+    });
+    it('troca de filtro conserva o termo e volta à página zero', () => {
+        params.next(convertToParamMap({q:'Órion',categoryId:'110',page:'4'}));
+        store.toggleOption(20,202);
+        expect(navigate.calls.mostRecent().args[1].queryParams).toEqual({q:'Órion',categoryId:'110',facets:'{"20":[202]}'});
+    });
+
 });

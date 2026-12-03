@@ -45,3 +45,7 @@ O diálogo nativo mantém o conteúdo de fundo inerte, gerencia Escape e limita 
 O campo do novo cabeçalho busca categorias em metadados já carregados. Ele não simula busca textual de produtos. A busca funcional antiga permanece na Home, acessível por link explícito. A Home experimental conserva temporariamente sua Navbar legada por essa dependência e pelos consumidores antigos de comandos de visibilidade/cor. Builds normais continuam utilizando a Navbar antiga e não acessam endpoints experimentais. Conta, carrinho e atalhos comerciais não implementados não são apresentados como operações disponíveis no novo cabeçalho.
 
 Busca de produtos tipada e paginada exige uma proposta própria: parâmetro textual no contrato/URL canônica, validação no parser Spring, predicado SQL parametrizado integrado a página/totais/facetas e testes de codificação, cancelamento e paginação. Não foi acrescentada busca de produtos que baixe coleções inteiras nem fallback silencioso. Depois desse contrato e da migração dos consumidores, avaliar o corte da Navbar legada na Home e sua retirada definitiva.
+
+## Pesquisa de produtos
+
+A Navbar experimental agora consulta sugestões limitadas no servidor e envia q à página. Busca de categorias permanece no diálogo. Ver [BUSCA-CATALOGO.md](BUSCA-CATALOGO.md) para limites, semântica, URL, facetas e navegação. A Home permanece legada.
