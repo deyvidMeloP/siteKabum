@@ -35,7 +35,7 @@ export class CatalogPageComponent {
     }
     sort(event: Event): void {
         const value = this.selectValue(event);
-        if (value === 'id' || value === 'price_asc' || value === 'price_desc' || value === 'visits_desc')
+        if (value === 'id' || value === 'price_asc' || value === 'price_desc' || value === 'visits_desc' || value === 'relevance')
             this.store.update(s => ({
                 ...s, page: 0, sort: value
             }));

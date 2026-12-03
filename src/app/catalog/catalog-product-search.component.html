@@ -1,0 +1,22 @@
+<form class="product-search" (submit)="submit($event)" (focusout)="blur($event)" role="search" aria-label="Pesquisa de produtos">
+    <label for="catalog-product-query">Buscar produtos</label>
+    <div class="search-input">
+        <input id="catalog-product-query" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="catalog-product-suggestions" [attr.aria-expanded]="open" [attr.aria-activedescendant]="open && active >= 0 ? 'catalog-suggestion-' + view.products[active].id : null" [attr.aria-invalid]="invalidQuery ? 'true' : null" [formControl]="query" (focus)="request()" (keydown)="key($event)" placeholder="Nome, modelo ou fabricante">
+        <button type="submit" aria-label="Pesquisar produtos">⌕</button>
+    </div>
+    @if (open) {
+        <div class="suggestions">
+            @if (view.status === 'loading') { <p role="status">Buscando sugestões…</p> }
+            @else if (view.status === 'error') { <p role="alert">{{ view.error }}</p> }
+            @else if (!view.products.length) { <p role="status">Nenhuma sugestão. Enter pesquisa todos os resultados.</p> }
+            <ul id="catalog-product-suggestions" role="listbox" aria-label="Sugestões de produtos" [attr.aria-busy]="view.status === 'loading'">
+                @for (product of view.products; track product.id; let index = $index) {
+                    <li role="presentation"><a #suggestion role="option" [id]="'catalog-suggestion-' + product.id" [attr.aria-selected]="index === active" tabindex="-1" [class.active]="index === active" [routerLink]="['/catalog/products', product.id]" [queryParams]="resultQuery" (pointerdown)="$event.preventDefault()" (click)="close()">
+                        @if (product.imageUrl) { <img [src]="product.imageUrl" alt="" width="40" height="40"> }
+                        <span><strong>{{ product.name }}</strong><small>{{ product.manufacturer?.name }}</small></span>
+                    </a></li>
+                }
+            </ul>
+        </div>
+    }
+</form>

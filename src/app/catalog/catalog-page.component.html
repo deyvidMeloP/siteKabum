@@ -1,7 +1,8 @@
 @if (store.view$ | async; as view) {
  <main class="catalog-page">
-  <nav class="breadcrumbs" aria-label="Caminho da categoria"><a routerLink="/catalog">Catálogo</a>@for (node of view.breadcrumbs; track node.id) { <span aria-hidden="true">/</span><a routerLink="/catalog" [queryParams]="{categoryId: node.id}">{{ node.name }}</a> }</nav>
+  <nav class="breadcrumbs" aria-label="Caminho da categoria"><a routerLink="/catalog" [queryParams]="{q: view.search.state.q}">Catálogo</a>@for (node of view.breadcrumbs; track node.id) { <span aria-hidden="true">/</span><a routerLink="/catalog" [queryParams]="{categoryId: node.id, q: view.search.state.q}">{{ node.name }}</a> }</nav>
   <div class="page-heading"><div><span class="eyebrow">ENCONTRE SEU PRÓXIMO UPGRADE</span><h1>{{ view.breadcrumbs.at(-1)?.name ?? 'Todos os produtos' }}</h1><p>Categorias e filtros para encontrar o produto certo.</p></div><button class="filter-toggle" type="button" aria-controls="catalog-filters" [attr.aria-expanded]="filtersOpen" (click)="filtersOpen = true">Filtros e categorias</button></div>
+  @if (view.search.state.q) { <p class="search-summary">Resultados para “{{ view.search.state.q }}” <button type="button" (click)="store.clearQuery()">Remover pesquisa</button></p> }
   @if (view.search.notice) { <p class="notice" role="status">{{ view.search.notice }}</p> }
   <div class="catalog-columns">
    @if (filtersOpen && isMobile) { <button class="overlay" type="button" aria-label="Fechar filtros" (click)="filtersOpen = false"></button> }
@@ -13,8 +14,9 @@
    <ng-template #filtersPanel>
     <div class="mobile-panel-heading"><strong>Filtros e categorias</strong><button type="button" cdkFocusInitial aria-label="Fechar filtros" (click)="filtersOpen = false">✕</button></div>
     <button type="button" class="clear-all" (click)="store.clear()">LIMPAR FILTROS</button>
-    <h2 class="section-title">Categorias</h2>
-    @if (view.categories.status === 'ready') { <app-catalog-tree [nodes]="view.categories.nodes" [selected]="view.search.state.categoryId"></app-catalog-tree> }
+    @if (view.search.state.q) { <p class="search-hint">Limpar filtros mantém a pesquisa. Selecione uma categoria para filtros técnicos.</p> }
+    <h2 class="section-title">{{ view.search.state.q ? 'Refinar pesquisa por categoria' : 'Categorias' }}</h2>
+    @if (view.categories.status === 'ready') { <app-catalog-tree [nodes]="view.categories.nodes" [selected]="view.search.state.categoryId" [q]="view.search.state.q"></app-catalog-tree> }
     @else if (view.categories.status === 'error') { <p role="alert">{{ view.categories.error }}</p><button type="button" (click)="store.retry()">Tentar novamente</button> }
     @else { <p role="status">Carregando categorias…</p> }
     <label class="descendants"><input type="checkbox" [checked]="view.search.state.includeDescendants" (change)="descendants($event)">Incluir categorias descendentes</label>
@@ -28,7 +30,7 @@
     <button type="button" class="show-results" (click)="filtersOpen = false">Ver resultados</button>
       </ng-template>
    <section class="results" [attr.aria-busy]="view.search.status === 'loading'" aria-label="Resultados do catálogo">
-    <div class="toolbar"><p class="total" role="status">{{ view.search.page ? view.search.page.totalElements + ' produtos encontrados' : view.search.status === 'loading' ? 'Consultando catálogo…' : 'Consulta indisponível' }}</p><label>Ordenar por<select aria-label="Ordenar produtos" [ngModel]="view.search.state.sort" (change)="sort($event)"><option value="id">ID</option><option value="price_asc">Menor preço</option><option value="price_desc">Maior preço</option><option value="visits_desc">Mais visitados</option></select></label><label>Por página<select aria-label="Produtos por página" [ngModel]="view.search.state.size" (change)="size($event)">@if (!pageSizes.includes(view.search.state.size)) { <option [value]="view.search.state.size">{{ view.search.state.size }}</option> }@for (size of pageSizes; track size) { <option [value]="size">{{ size }}</option> }</select></label></div>
+    <div class="toolbar"><p class="total" role="status">{{ view.search.page ? view.search.page.totalElements + ' produtos encontrados' : view.search.status === 'loading' ? 'Consultando catálogo…' : 'Consulta indisponível' }}</p><label>Ordenar por<select aria-label="Ordenar produtos" [ngModel]="view.search.state.sort" (change)="sort($event)">@if (view.search.state.q) { <option value="relevance">Relevância</option> }<option value="id">ID</option><option value="price_asc">Menor preço</option><option value="price_desc">Maior preço</option><option value="visits_desc">Mais visitados</option></select></label><label>Por página<select aria-label="Produtos por página" [ngModel]="view.search.state.size" (change)="size($event)">@if (!pageSizes.includes(view.search.state.size)) { <option [value]="view.search.state.size">{{ view.search.state.size }}</option> }@for (size of pageSizes; track size) { <option [value]="size">{{ size }}</option> }</select></label></div>
     @if (view.search.status === 'loading') { <div class="status-panel" role="status"><span class="loading-mark" aria-hidden="true"></span><h2>Buscando produtos</h2><p>Aguarde um instante.</p></div> }
     @else if (view.search.status === 'error') { <div class="status-panel error" role="alert"><h2>Não foi possível carregar o catálogo</h2><p>{{ view.search.error }}</p><button class="primary" type="button" (click)="store.retry()">Tentar novamente</button><button type="button" (click)="store.clear()">Limpar filtros</button></div> }
     @else { @if (view.search.page; as page) {

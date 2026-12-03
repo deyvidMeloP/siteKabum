@@ -10,6 +10,7 @@
             <label>Buscar categoria<input type="search" [(ngModel)]="term" placeholder="Nome da categoria" autocomplete="off"></label>
         </div>
         <div class="menu-content">
+            <p class="context">Abrir um departamento inicia uma nova consulta de catálogo.</p>
             @if (status === 'loading') { <p role="status">Carregando departamentos…</p> }
             @else if (status === 'error') { <div role="alert"><p>{{ error }}</p><button type="button" (click)="retry.emit()">Tentar novamente</button></div> }
             @else {
