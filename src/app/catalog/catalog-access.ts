@@ -19,6 +19,7 @@ export const EXPERIMENTAL_CATALOG = new InjectionToken<boolean>('EXPERIMENTAL_CA
     }
 });
 export const catalogEnabledGuard: CanMatchFn = () => inject(EXPERIMENTAL_CATALOG) || inject(Router).createUrlTree(['/catalog-disabled']);
+export const experimentalHomeGuard: CanMatchFn = () => inject(EXPERIMENTAL_CATALOG);
 @Component({
     standalone: true, imports: [RouterLink], template: '<main style="padding:32px"><h1>Catálogo experimental desativado</h1><p>Utilize a configuração experimental e a API local para acessar o novo catálogo.</p><a routerLink="/home">Voltar à Home</a></main>'
 })

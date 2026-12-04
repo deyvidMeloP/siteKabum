@@ -13,7 +13,7 @@ export class AppComponent implements OnInit {
   private readonly router = inject(Router);
   readonly legacyChrome$ = this.router.events.pipe(
     filter(event => event instanceof NavigationEnd), startWith(null),
-    map(() => !this.experimentalCatalog || this.router.navigated && !/^\/catalog(?:\/|[?#]|$)/.test(this.router.url)),
+    map(() => !this.experimentalCatalog || this.router.navigated && !/^\/(?:home|catalog)(?:\/|[?#]|$)/.test(this.router.url)),
     distinctUntilChanged(), shareReplay({ bufferSize: 1, refCount: true })
   );
   title = 'site_venda'; 

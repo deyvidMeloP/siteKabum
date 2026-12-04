@@ -1,1 +1,5 @@
-:host{display:block;font-family:Arial,sans-serif}.catalog-footer a{color:inherit;font-size:13px;text-decoration:none}.catalog-footer{background:#073b63;color:#e0e9f2;padding:32px 24px}.catalog-footer>div{max-width:1232px;margin:auto}.catalog-footer strong{font-size:24px;font-style:italic;color:white}.catalog-footer p{font-size:13px;line-height:1.6}.catalog-footer a{display:inline-block;margin:5px 20px 8px 0}.catalog-footer small{display:block;font-size:11px;color:#aec6d9;margin-top:20px}a:focus-visible{outline:3px solid #ff9a49;outline-offset:5px}
+:host {
+    display: block;
+    min-width: 0;
+    font-family: Arial, sans-serif;
+}

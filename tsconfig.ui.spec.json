@@ -28,6 +28,11 @@
     "src/app/catalog/catalog-category-menu.spec.ts",
     "src/app/catalog/catalog-navbar.spec.ts",
     "src/**/*.d.ts",
-    "src/app/catalog/catalog-search.spec.ts"
+    "src/app/catalog/catalog-search.spec.ts",
+    "src/app/catalog/home/catalog-home-api.spec.ts",
+    "src/app/catalog/home/catalog-home-presentation.spec.ts",
+    "src/app/catalog/home/catalog-home-state.spec.ts",
+    "src/app/catalog/home/catalog-carousel.spec.ts",
+    "src/app/catalog/home/catalog-home-routing.spec.ts"
   ]
 }

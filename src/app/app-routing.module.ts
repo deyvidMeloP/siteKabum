@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { catalogEnabledGuard } from './catalog/catalog-access';
+import { catalogEnabledGuard, experimentalHomeGuard } from './catalog/catalog-access';
 import { RouterModule, Routes, UrlSerializer } from '@angular/router';
 import { CatalogUrlSerializer } from './routing/catalog-route';
 import { HomeComponent } from './components/home/home.component';
@@ -8,6 +8,7 @@ import { ProductFilterComponent } from './components/product-filter/product-filt
 
 const routes: Routes = [
   { path: 'catalog-disabled', loadComponent: () => import('./catalog/catalog-access').then(m => m.CatalogDisabledComponent) },
+  { path: '', canMatch: [experimentalHomeGuard], loadChildren: () => import('./catalog/catalog.routes').then(m => m.EXPERIMENTAL_HOME_ROUTES) },
   { path: 'catalog', canMatch: [catalogEnabledGuard], loadChildren: () => import('./catalog/catalog.routes').then(m => m.CATALOG_ROUTES) },
   { path: '', redirectTo: '/home', pathMatch: 'full' }, // Redirecionamento da rota vazia para 'home'
   { path: 'home', component: HomeComponent },
@@ -22,7 +23,7 @@ const routes: Routes = [
 
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled' })],
   exports: [RouterModule],
   providers: [{ provide: UrlSerializer, useClass: CatalogUrlSerializer }]
 })
