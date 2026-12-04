@@ -1,0 +1,9 @@
+<div class="carousel" [attr.data-variant]="variant" role="region" aria-roledescription="carrossel" [attr.aria-label]="label">
+    <button class="arrow previous" type="button" [attr.aria-label]="'Anterior em ' + label" [disabled]="atStart" (click)="move(-1)"><span aria-hidden="true">‹</span></button>
+    <swiper-container #container init="false" tabindex="0" [attr.aria-label]="label + ', use as setas para percorrer'" (keydown)="keydown($event)" (focusin)="reveal($event)">
+        <swiper-slide *ngFor="let item of items">
+            <ng-container [ngTemplateOutlet]="itemTemplate" [ngTemplateOutletContext]="{ $implicit: item }"></ng-container>
+        </swiper-slide>
+    </swiper-container>
+    <button class="arrow next" type="button" [attr.aria-label]="'Próximo em ' + label" [disabled]="atEnd" (click)="move(1)"><span aria-hidden="true">›</span></button>
+</div>

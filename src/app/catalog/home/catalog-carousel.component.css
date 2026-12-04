@@ -1,0 +1,18 @@
+:host { display: block; min-width: 0; width: 100%; }
+.carousel { position: relative; min-width: 0; padding: 8px 34px; }
+swiper-container { display: block; width: 100%; min-width: 0; overflow: hidden; }
+swiper-slide { box-sizing: border-box; width: 240px; height: auto; padding: 4px; }
+[data-variant="categories"] swiper-slide { width: 160px; }
+[data-variant="manufacturers"] swiper-slide { width: 190px; }
+[data-variant="chips"] swiper-slide { width: auto; }
+.arrow { position: absolute; top: calc(50% - 20px); width: 32px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 20px; color: #0060b1; background: white; box-shadow: 0 1px 5px #0002; cursor: pointer; font-size: 32px; z-index: 1; }
+.previous { left: 0; }
+.next { right: 0; }
+.arrow:disabled { opacity: .35; cursor: default; }
+button:focus-visible, swiper-container:focus-visible { outline: 3px solid #ff6500; outline-offset: 2px; }
+@media (max-width: 1020px) {
+    .carousel { padding-inline: 28px; }
+    swiper-slide { width: 268px; }
+    .arrow { width: 26px; font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { swiper-container { scroll-behavior: auto; } }
