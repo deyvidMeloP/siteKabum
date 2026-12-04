@@ -1,0 +1,122 @@
+:host {
+     display: block;
+     min-width: 0;
+     }
+.offer {
+     border: 1px solid #e0e5e9;
+     border-radius: 8px;
+     overflow: hidden;
+     background: #fff;
+     }
+.offer-band {
+     display: flex;
+     justify-content: space-between;
+     flex-wrap: wrap;
+     gap: 12px;
+     padding: 18px;
+     background: #0060b1;
+     color: white;
+     font-size: 14px;
+     }
+.offer-band strong {
+     color: #fff;
+     }
+.offer-content {
+     padding: 24px;
+     }
+.availability {
+     color: #207648;
+     font-weight: 700;
+     margin: 0 0 5px;
+     }
+.availability.unavailable {
+     color: #a53716;
+     }
+.stock,.base-price,.cash,.demo,details {
+     font-size: 13px;
+     color: #596574;
+     line-height: 1.6;
+     }
+.base-price {
+     margin-top: 24px;
+     }
+.price {
+     display: block;
+     color: #e35600;
+     font-size: clamp(25px,3vw,40px);
+     line-height: 1.25;
+     overflow-wrap: anywhere;
+     }
+.cash {
+     margin-top: 4px;
+     }
+.quantity {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     gap: 10px;
+     margin-block: 24px;
+     font-size: 13px;
+     }
+.quantity>div {
+     display: flex;
+     align-items: center;
+     gap: 16px;
+     }
+button {
+     padding: 8px 12px;
+     border: 1px solid #c5d3df;
+     border-radius: 4px;
+     background: white;
+     color: #005da8;
+     cursor: pointer;
+     font: inherit;
+     }
+button:disabled {
+     cursor: default;
+     color: #586a79;
+     background: #eef2f5;
+     }
+.quantity button:disabled {
+     opacity: .45;
+     }
+.buy {
+     display: block;
+     width: 100%;
+     padding: 16px 12px;
+     font-weight: 700;
+     font-size: 16px;
+     border: 0;
+     }
+.buy:disabled {
+     background: #ff6500;
+     color: white;
+     }
+.commercial {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 8px;
+     font-size: 12px;
+     }
+details {
+     border-top: 1px solid #e0e5e9;
+     margin-top: 22px;
+     padding-top: 16px;
+     }
+summary {
+     color: #005da8;
+     cursor: pointer;
+     font-weight: 700;
+     }
+button:focus-visible,summary:focus-visible {
+     outline: 3px solid #ff6500;
+     outline-offset: 3px;
+     }
+@media(max-width:767px) {
+     .offer-content {
+     padding: 20px;
+     }
+.quantity {
+     flex-wrap: wrap;
+     }
+ }

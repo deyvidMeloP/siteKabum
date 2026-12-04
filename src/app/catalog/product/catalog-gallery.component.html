@@ -1,0 +1,42 @@
+<section #galleryRoot tabindex="-1" class="gallery" aria-label="Imagens do produto" (keydown)="keydown($event)">
+    <div class="stage" (pointerdown)="pointerStart($event)" (pointerup)="pointerEnd($event)" (pointercancel)="cancelGesture()" (lostpointercapture)="cancelGesture()">
+        @for (frame of current ? [current] : []; track frame) {
+            @if (!frame.failed) {
+                <button #expand class="expand" type="button" aria-label="Ampliar imagem do produto" (click)="open(expand, $event)">
+                    <img class="main-image" [src]="frame.image.url" [alt]="name + ', imagem ' + (selected + 1)" width="640" height="480" draggable="false" (load)="imageState(frame, true)" (error)="imageState(frame, false)">
+                    @if (!frame.loaded) { <span class="image-loading" role="status">Carregando imagem…</span> }
+                    <span class="expand-hint">＋ Ampliar imagem</span>
+                </button>
+            } @else { <div class="no-image" role="status">Imagem indisponível</div> }
+        } @empty { <div class="no-image">Imagem indisponível</div> }
+    </div>
+    @if (frames.length) {
+        <div class="gallery-controls">
+            <button type="button" aria-label="Imagem anterior" [disabled]="selected === 0" (click)="move(-1)">‹</button>
+            <span aria-live="polite" aria-atomic="true">Imagem {{ selected + 1 }} de {{ frames.length }}</span>
+            <button type="button" aria-label="Próxima imagem" [disabled]="selected === frames.length - 1" (click)="move(1)">›</button>
+        </div>
+        <div class="thumbnails" role="group" aria-label="Selecionar imagem">
+            @for (frame of frames; track frame) {
+                <button type="button" [attr.aria-label]="'Ver imagem ' + ($index + 1)" [attr.aria-pressed]="selected === $index" (click)="select($index)">
+                    @if (!frame.failed) { <img [src]="frame.image.url" alt="" width="64" height="64" draggable="false" (error)="imageState(frame, false)"> }
+                    @else { <span aria-hidden="true">{{ $index + 1 }} —</span> }
+                </button>
+            }
+        </div>
+    }
+</section>
+<dialog #viewer class="image-viewer" aria-label="Visualização ampliada do produto" (close)="finishClose()" (cancel)="close()" (click)="dismiss($event)" (keydown)="keydown($event)">
+    <div class="viewer-panel">
+        <header><h2>Imagens do produto</h2><button type="button" autofocus aria-label="Fechar visualização ampliada" (click)="close()">✕ Fechar</button></header>
+        <div class="viewer-image" [class.zoomed]="zoomed" tabindex="0" aria-label="Imagem ampliada, área rolável">
+            @for (frame of current ? [current] : []; track frame) {
+                @if (!frame.failed) { <img [src]="frame.image.url" [alt]="name" width="1200" height="900" (error)="imageState(frame, false)"> }
+                @else { <p>Imagem indisponível</p> }
+            }
+        </div>
+        <div class="viewer-controls"><button type="button" aria-label="Imagem anterior ampliada" [disabled]="selected === 0" (click)="move(-1)">‹ Anterior</button><span aria-live="polite">{{ selected + 1 }} / {{ frames.length }}</span><button type="button" aria-label="Próxima imagem ampliada" [disabled]="selected >= frames.length - 1" (click)="move(1)">Próxima ›</button></div>
+        <button class="zoom-toggle" type="button" [attr.aria-pressed]="zoomed" [disabled]="!current || current.failed" (click)="zoomed = !zoomed">{{ zoomed ? 'Ajustar à tela' : 'Zoom 2×' }}</button>
+        <p class="viewer-help">Use as setas para trocar a imagem. No zoom, role a imagem. Escape fecha.</p>
+    </div>
+</dialog>

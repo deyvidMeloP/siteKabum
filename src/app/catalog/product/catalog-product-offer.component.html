@@ -1,0 +1,14 @@
+<section class="offer" aria-label="Preço e disponibilidade">
+    <div class="offer-band"><span>{{ discount ? 'Preço com desconto' : 'Preço do catálogo' }}</span>@if (discount) { <strong>{{ discount | catalogDecimal }}% de desconto</strong> }</div>
+    <div class="offer-content">
+        <p class="availability" [class.unavailable]="product.availability === 'out-of-stock'">{{ product.availability === 'in-stock' ? 'Em estoque' : product.availability === 'out-of-stock' ? 'Indisponível' : 'Estoque não informado' }}</p>
+        @if (product.stockQuantity !== null) { <p class="stock">Estoque informado: {{ product.stockQuantity }} un.</p> }
+        <p class="base-price">Preço base: @if (product.basePrice.amount !== null) { <span>R$ {{ product.basePrice.amount | catalogDecimal }}</span> } @else { <span>Preço indisponível</span> }</p>
+        <strong class="price">{{ product.advertisedPrice.amount | catalogMoney }}</strong><p class="cash">Preço principal à vista</p>
+        <div class="quantity"><span>Quantidade demonstrativa</span><div><button type="button" aria-label="Diminuir quantidade" [disabled]="quantity <= 1" (click)="changeQuantity(-1)">−</button><output aria-live="polite" aria-label="Quantidade selecionada">{{ quantity }}</output><button type="button" aria-label="Aumentar quantidade" [disabled]="quantity >= limit" (click)="changeQuantity(1)">＋</button></div></div>
+        <button class="buy" type="button" disabled>COMPRA INDISPONÍVEL</button>
+        <p class="demo">Projeto demonstrativo. A quantidade é local e não reserva estoque.</p>
+        <div class="commercial"><button type="button" disabled>Carrinho indisponível</button><button type="button" disabled>Favoritos indisponíveis</button></div>
+        <details><summary>Pagamento e entrega</summary><p>Prime, cartão, parcelamento, consulta de CEP, frete e ofertas alternativas ainda não estão disponíveis. Nenhum prazo ou valor adicional foi definido.</p></details>
+    </div>
+</section>
