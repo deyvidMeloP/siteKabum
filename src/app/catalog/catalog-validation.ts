@@ -1,4 +1,4 @@
-import { CategoryNode, CategoryDetail, ProductCard, ProductDetail, ProductPage, FacetResponse, Facet, FilterState, Price } from './catalog-contracts';
+import { CategoryNode, CategoryDetail, ProductCard, ProductDetail, ProductPage, FacetResponse, Facet, FilterState, Price, Manufacturer, Showcase } from './catalog-contracts';
 import { decimal, positiveId } from './catalog-query';
 import { normalizeSearchText } from './catalog-search-text';
 type ObjectValue = Record<string, unknown>;
@@ -37,6 +37,11 @@ export function validCategories(value: unknown): value is CategoryNode[] {
 export const validCategory = (v: unknown): v is CategoryDetail => category(v) && record(v) && Array.isArray(v['breadcrumbs']) && v['breadcrumbs'].every(category) && Array.isArray(v['children']) && v['children'].every(category) && typeof v['includeDescendantsDefault'] === 'boolean';
 export const validProduct = (v: unknown): v is ProductCard => record(v) && id(v['id']) && text(v['name']) && v['name'].trim().length > 0 && text(v['canonicalSlug']) && optionalText(v['imageUrl']) && price(v['basePrice'], 'BASE') && price(v['advertisedPrice'], 'ADVERTISED_CASH') && ['in-stock', 'out-of-stock', 'unknown'].includes(String(v['availability'])) && (v['stockQuantity'] === null || count(v['stockQuantity'])) && count(v['visits']) && category(v['primaryCategory']) && manufacturer(v['manufacturer']);
 export const validProducts = (v: unknown): v is ProductCard[] => Array.isArray(v) && v.every(validProduct) && new Set(v.map(p => p.id)).size === v.length;
+export const validManufacturers = (v: unknown): v is Manufacturer[] => Array.isArray(v) && v.every(item => item !== null && manufacturer(item)) && new Set(v.map(item => item.id)).size === v.length;
+export const validShowcase = (v: unknown): v is Showcase => record(v) && text(v['key']) && /^[a-z][a-z0-9-]{0,63}$/.test(v['key'])
+    && text(v['title']) && v['title'].trim().length > 0 && ['editorial', 'visits_desc'].includes(String(v['selection']))
+    && (v['categoryId'] === null || id(v['categoryId'])) && count(v['limit']) && Number(v['limit']) >= 1 && Number(v['limit']) <= 24
+    && validProducts(v['products']) && v['products'].length <= Number(v['limit']);
 export function validFacet(v: unknown): v is Facet {
     if (!record(v) || !text(v['name']))
         return false;

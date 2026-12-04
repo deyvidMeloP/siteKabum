@@ -2,11 +2,11 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core';
 import { Observable, defer, map, shareReplay, throwError } from 'rxjs';
 import { API_ORIGIN, createApiBaseUrl } from '../services/api-configuration';
-import { CategoryNode, CategoryDetail, FilterState, ProductPage, ProductDetail, ProductCard, FacetResponse } from './catalog-contracts';
+import { CategoryNode, CategoryDetail, FilterState, ProductPage, ProductDetail, ProductCard, FacetResponse, Manufacturer, Showcase } from './catalog-contracts';
 import { EXPERIMENTAL_CATALOG } from './catalog-access';
 import { catalogQuery } from './catalog-query';
 import { normalizeSearchText } from './catalog-search-text';
-import { validCategories, validCategory, validPage, validDetail, validProducts, validFacets } from './catalog-validation';
+import { validCategories, validCategory, validPage, validDetail, validProducts, validFacets, validManufacturers, validShowcase } from './catalog-validation';
 export class CatalogProtocolError extends Error {
 }
 @Injectable({ providedIn: 'root' })
@@ -17,6 +17,22 @@ export class CatalogApiService {
     private readonly tree$ = defer(() => this.read('/categories', validCategories)).pipe(shareReplay({ bufferSize: 1, refCount: true }));
     categories(): Observable<CategoryNode[]> {
         return this.tree$;
+    }
+    showcase(key: string, categoryId: number | null = null, limit = 12): Observable<Showcase> {
+        if (!/^[a-z][a-z0-9-]{0,63}$/.test(key) || !Number.isInteger(limit) || limit < 1 || limit > 24
+            || categoryId !== null && (!Number.isInteger(categoryId) || categoryId < 1 || categoryId > 2147483647))
+            return throwError(() => new Error('Vitrine ou limite inválido.'));
+        let params = new HttpParams().set('limit', String(limit));
+        if (categoryId !== null) params = params.set('categoryId', String(categoryId));
+        return this.read('/showcases/' + key, (value): value is Showcase => validShowcase(value)
+            && value.key === key && value.categoryId === categoryId && value.limit === limit
+            && value.selection === (key === 'most-visited' ? 'visits_desc' : 'editorial'), params);
+    }
+    manufacturers(limit = 12): Observable<Manufacturer[]> {
+        if (!Number.isInteger(limit) || limit < 1 || limit > 24)
+            return throwError(() => new Error('Limite de fabricantes inválido.'));
+        return this.read('/manufacturers', (value): value is Manufacturer[] => validManufacturers(value) && value.length <= limit,
+            new HttpParams().set('limit', String(limit)));
     }
     category(id: number): Observable<CategoryDetail> {
         return this.read('/categories/' + id, validCategory);
