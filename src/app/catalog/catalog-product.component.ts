@@ -3,18 +3,30 @@ import { AfterRenderRef, Component, DestroyRef, ElementRef, Injector, ViewChild,
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router, RouterLink } from '@angular/router';
 import { Subject, catchError, combineLatest, distinctUntilChanged, map, of, shareReplay, startWith, switchMap, take, tap } from 'rxjs';
-import { CatalogApiService, catalogError } from './catalog-api.service';
+import { CatalogApiService, CatalogProtocolError, catalogError } from './catalog-api.service';
 import { CatalogCardComponent } from './catalog-card.component';
-import { CatalogMoneyPipe } from './catalog-money.pipe';
+import { CatalogGalleryComponent } from './product/catalog-gallery.component';
+import { CatalogProductOfferComponent } from './product/catalog-product-offer.component';
+import { CatalogProductInformationComponent } from './product/catalog-product-information.component';
+import { CatalogCarouselComponent } from './home/catalog-carousel.component';
+import { categoryPath } from './catalog-category-path';
+import { loadCatalog } from './home/catalog-load';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ProductDetail } from './catalog-contracts';
 import { catalogQuery, parseCatalogQuery, positiveId } from './catalog-query';
 type ProductView = {
     status: 'loading' | 'ready' | 'error';
     detail: ProductDetail | null;
     error: string;
+    failure?: 'invalid' | 'missing' | 'protocol' | 'http';
 };
 @Component({
-    selector: 'app-catalog-product', standalone: true, imports: [CommonModule, RouterLink, CatalogCardComponent, CatalogMoneyPipe], templateUrl: './catalog-product.component.html', styleUrl: './catalog-product.component.css'
+    selector: 'app-catalog-product',
+    standalone: true,
+    imports: [CommonModule, RouterLink, CatalogCardComponent, CatalogGalleryComponent,
+        CatalogProductOfferComponent, CatalogProductInformationComponent, CatalogCarouselComponent],
+    templateUrl: './catalog-product.component.html',
+    styleUrl: './catalog-product.component.css'
 })
 export class CatalogProductComponent {
     private readonly api = inject(CatalogApiService);
@@ -33,7 +45,13 @@ export class CatalogProductComponent {
     private destroyed = false;
     @ViewChild('detailRoot')
     private detailRoot?: ElementRef<HTMLElement>;
-    selectedImage = '';
+    logoFailed = false;
+    readonly categoryPath = categoryPath;
+    readonly tree$ = this.api.categories().pipe(source => loadCatalog(source), takeUntilDestroyed(this.destroyRef));
+    focusSection(element: HTMLElement): void {
+        element.scrollIntoView({ block: 'start' });
+        element.focus({ preventScroll: true });
+    }
     readonly backQuery$ = this.route.queryParamMap.pipe(map(params => catalogQuery(parseCatalogQuery(params).state)));
     private readonly id$ = this.route.paramMap.pipe(map(params => positiveId(params.get('id'))), distinctUntilChanged(), tap(id => {
         this.render?.destroy();
@@ -41,12 +59,12 @@ export class CatalogProductComponent {
         this.opening = id === undefined ? undefined : {
             id, attempted: false, ready: false
         };
-        this.selectedImage = '';
+        this.logoFailed = false;
     }));
     readonly product$ = combineLatest([this.id$, this.retry$.pipe(startWith(undefined))]).pipe(switchMap(([id]) => {
         if (id === undefined)
             return of<ProductView>({
-                status: 'error', detail: null, error: 'Identificador de produto inválido.'
+                status: 'error', detail: null, error: 'Identificador de produto inválido.', failure: 'invalid'
             });
         const loading: ProductView = {
             status: 'loading', detail: null, error: ''
@@ -55,12 +73,16 @@ export class CatalogProductComponent {
             this.opening.ready = false;
         return this.api.product(id).pipe(map(detail => {
             if (detail.product.id !== id)
-                throw new Error('A API retornou outro produto.');
+                throw new CatalogProtocolError('A API retornou outro produto.');
             return {
                 status: 'ready' as const, detail, error: ''
             };
         }), catchError(error => of({
-            status: 'error' as const, detail: null, error: catalogError(error)
+            status: 'error' as const,
+            detail: null,
+            error: catalogError(error),
+            failure: error instanceof CatalogProtocolError ? 'protocol' as const
+                : error instanceof HttpErrorResponse && error.status === 404 ? 'missing' as const : 'http' as const
         })), startWith(loading));
     }), tap(view => {
         if (view.status === 'ready' && this.opening) {
@@ -68,10 +90,16 @@ export class CatalogProductComponent {
             this.scheduleVisit();
         }
     }), takeUntilDestroyed(this.destroyRef), shareReplay({ bufferSize: 1, refCount: true }));
-    readonly related$ = combineLatest([this.product$, this.relatedRetry$.pipe(startWith(undefined))]).pipe(switchMap(([view]) => view.detail ? this.api.related(view.detail.product.id).pipe(map(products => ({ products, error: '' })), catchError(error => of({ products: [], error: catalogError(error) })), startWith({ products: [], error: '' })) : of({ products: [], error: '' })));
-    readonly view$ = combineLatest([this.product$, this.related$, this.backQuery$]).pipe(map(([product, related, query]) => ({
-        product, related, query
-    })));
+    readonly related$ = combineLatest([
+        this.product$,
+        this.relatedRetry$.pipe(startWith(undefined))
+    ]).pipe(switchMap(([view]) => {
+        const id = view.detail?.product.id;
+        if (id === undefined)
+            return of({ products: [], error: '', status: 'idle' as const, id: null });
+        return this.api.related(id).pipe(map(products => ({ products, error: '', status: 'ready' as const, id })), catchError(error => of({ products: [], error: catalogError(error), status: 'error' as const, id })), startWith({ products: [], error: '', status: 'loading' as const, id }));
+    }), takeUntilDestroyed(this.destroyRef), shareReplay({ bufferSize: 1, refCount: true }));
+    readonly view$ = combineLatest([this.product$, this.related$, this.backQuery$]).pipe(map(([product, related, query]) => ({ product, related, query })));
     constructor() {
         this.router.events.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(event => {
             if (event instanceof NavigationStart) {

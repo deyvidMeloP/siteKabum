@@ -33,6 +33,8 @@
     "src/app/catalog/home/catalog-home-presentation.spec.ts",
     "src/app/catalog/home/catalog-home-state.spec.ts",
     "src/app/catalog/home/catalog-carousel.spec.ts",
-    "src/app/catalog/home/catalog-home-routing.spec.ts"
+    "src/app/catalog/home/catalog-home-routing.spec.ts",
+    "src/app/catalog/product/catalog-gallery.spec.ts",
+    "src/app/catalog/product/catalog-product-information.spec.ts"
   ]
 }

@@ -14,7 +14,7 @@ Execute ng serve --configuration experimental. Abra /home ou /catalog. Home, cat
 - CatalogApiService usa API_ORIGIN e HttpParams. A pesquisa retorna página, total, limites e facetas em uma requisição com includeFacets=true. A árvore concluída é reutilizada durante a instância da aplicação; erros não são cacheados. Recarregar a página atualiza os metadados. Não há cache de resultados.
 - catalog-query converte ParamMap em estado validado e parâmetros canônicos. CatalogFilterStore usa a URL como única fonte dos critérios, com switchMap, catchError interno e takeUntilDestroyed. Não há snapshots paralelos nem localStorage. A árvore só serve para apresentação/breadcrumbs, nunca para filtrar produtos.
 - CatalogPage coordena estados e paginação real. Tree, Facet, Range e Card apresentam os DTOs. Range mantém apenas o rascunho do formulário; Aplicar confirma na URL e evita requisições por tecla ou arraste. Categorias e facetas não dependem de IDs especiais/profundidade fixa.
-- CatalogProduct abre detalhe e relacionados por ID. Não substitui integralmente o ProductMain legado: zoom, banners e recursos comerciais permanecem nele. O detalhe novo é uma apresentação de leitura com galeria, estoque, atributos e relacionados.
+- CatalogProduct coordena o detalhe completo por ID, com galeria/zoom, preço/estoque, atributos/descrição, breadcrumbs e relacionados compartilhados. Ver DETALHES-CATALOGO.md. Os controles comerciais indisponíveis são explícitos; ProductMain antigo permanece apenas no caminho legado.
 
 ## URL e filtros
 
