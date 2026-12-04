@@ -1,0 +1,27 @@
+@if (view$ | async; as view) {
+    <section class="showcase" [class.campaign]="campaignClock" [attr.data-collection]="collection" [attr.aria-label]="title">
+        <header class="showcase-heading">
+            <div><span class="symbol" aria-hidden="true">{{ campaignClock ? '⚡' : '◆' }}</span><h2>{{ view.data?.title ?? title }}</h2></div>
+            @if (campaignClock) { <app-catalog-campaign-clock></app-catalog-campaign-clock> }
+            <a routerLink="/catalog" [queryParams]="{ categoryId: selectedCategory, sort: collection === 'most-visited' ? 'visits_desc' : undefined }">EXPLORAR CATÁLOGO <span aria-hidden="true">›</span></a>
+        </header>
+        @if (collection !== 'most-visited') { <p class="selection">Seleção editorial</p> }
+        @if (categoryControls && options.length > 1) {
+            <ng-template #category let-option>
+                <button class="category-chip" type="button" [attr.aria-pressed]="selectedCategory === option.id" (click)="select(option.id)">{{ option.name }}</button>
+            </ng-template>
+            <app-catalog-carousel variant="chips" [items]="options" [itemTemplate]="category" [label]="'Categorias de ' + title"></app-catalog-carousel>
+        }
+        <div class="state" aria-live="polite" [attr.aria-busy]="view.status === 'loading'">
+            @if (view.status === 'loading') { <p>Carregando produtos…</p><div class="skeleton" aria-hidden="true"></div> }
+            @if (view.status === 'error') { <p>{{ view.error }}</p><button type="button" (click)="retry()">Tentar novamente em {{ title }}</button> }
+            @if (view.status === 'ready' && !view.data?.products?.length) { <p>Nenhum produto disponível nesta seleção.</p> }
+        </div>
+        @if (view.status === 'ready' && view.data; as showcase) {
+            @if (showcase.products.length) {
+                <ng-template #product let-item><app-catalog-card [product]="item" variant="home"></app-catalog-card></ng-template>
+                <app-catalog-carousel [items]="showcase.products" [itemTemplate]="product" [label]="title"></app-catalog-carousel>
+            }
+        }
+    </section>
+}

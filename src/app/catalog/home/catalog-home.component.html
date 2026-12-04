@@ -1,0 +1,25 @@
+<main class="home-experimental">
+    <h1 class="sr-only">KaBuM! — Tecnologia e produtos para seu próximo upgrade</h1>
+    <app-catalog-hero></app-catalog-hero>
+    @if (categories$ | async; as categories) {
+        <div class="home-content">
+            <app-catalog-showcase collection="segue-a-call" title="#SEGUE A CALL" [categoryControls]="false" [campaignClock]="true"></app-catalog-showcase>
+            <div class="promotions pair" aria-label="Banners promocionais">
+                @for (banner of banners.pair; track banner; let position = $index) { <img [src]="banner" [alt]="'Destaque promocional ' + (position + 1)" loading="lazy" width="660" height="210"> }
+            </div>
+            <app-catalog-manufacturers></app-catalog-manufacturers>
+            <app-catalog-showcase collection="destaque-ninja" title="DESTAQUE NINJA" [categories]="categories.data ?? []"></app-catalog-showcase>
+            @if (categories.status === 'loading') { <p class="category-state" role="status">Carregando departamentos…</p> }
+            @if (categories.status === 'error') { <div class="category-state"><p>{{ categories.error }}</p><button type="button" (click)="retryCategories()">Tentar carregar departamentos novamente</button></div> }
+            @if (categories.data; as nodes) { <app-catalog-categories [nodes]="nodes"></app-catalog-categories> }
+            <div class="promotions wide"><img [src]="banners.wide" alt="Banner promocional KaBuM!" loading="lazy" width="1320" height="120"></div>
+            <app-catalog-showcase collection="most-visited" title="MAIS VISITADOS" [categories]="categories.data ?? []"></app-catalog-showcase>
+            <div class="promotions triple" aria-label="Seleção de banners">
+                @for (banner of banners.departments; track banner; let position = $index) { <img [src]="banner" [alt]="'Banner de departamento ' + (position + 1)" loading="lazy" width="420" height="310"> }
+            </div>
+            <div class="promotions triple lower" aria-label="Mais conteúdo KaBuM!">
+                @for (banner of banners.footer; track banner; let position = $index) { <img [src]="banner" [alt]="'Conteúdo KaBuM! ' + (position + 1)" loading="lazy" width="420" height="210"> }
+            </div>
+        </div>
+    }
+</main>

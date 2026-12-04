@@ -1,0 +1,21 @@
+:host { display: block; }
+.hero { width: 100%; touch-action: pan-y; }
+.hero-window { max-width: 1440px; margin: auto; overflow: hidden; position: relative; }
+.hero-track { display: flex; transition: transform .5s ease; }
+.hero-slide { flex: 0 0 100%; min-width: 0; }
+img { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 500; object-fit: cover; }
+.hero-controls { position: absolute; inset: auto 12px 18px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.indicators { display: flex; gap: 5px; }
+.indicators button { display: grid; align-items: center; width: 28px; height: 28px; padding: 8px 0; background: transparent; border: 0; cursor: pointer; }
+.indicators span { display: block; height: 6px; width: 100%; background: white; border-radius: 6px; overflow: hidden; }
+.indicators span.active { background: #ff6500; }
+.playback { border: 0; border-radius: 50%; width: 30px; height: 30px; background: white; color: #e85800; font-size: 17px; cursor: pointer; }
+button:focus-visible { outline: 3px solid #0060b1; outline-offset: 2px; }
+@media (max-width: 600px) {
+    img { aspect-ratio: 100 / 34; }
+    .hero-controls { bottom: 8px; gap: 7px; }
+    .indicators { gap: 4px; }
+    .indicators button { width: 20px; height: 24px; }
+    .playback { width: 25px; height: 25px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-track { transition: none; } }

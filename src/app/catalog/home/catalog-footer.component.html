@@ -1,0 +1,45 @@
+<footer class="catalog-footer">
+    <div class="news">
+        <div><h2>KaBuM! News</h2><p>Receba ofertas</p></div>
+        <div class="newsletter"><input aria-label="Nome para newsletter" placeholder="Qual é o seu nome?" disabled><input aria-label="E-mail para newsletter" placeholder="Seu e-mail?" disabled><button type="button" disabled>CADASTRAR</button><small>Cadastro indisponível neste projeto demonstrativo.</small></div>
+    </div>
+    <div class="columns">
+        <details open>
+            <summary>Departamentos</summary>
+            <nav aria-label="Categorias do rodapé">
+                @if (categories$ | async; as view) {
+                    @if (view.status === 'loading') { <p role="status">Carregando categorias…</p> }
+                    @if (view.status === 'error') { <p>{{ view.error }}</p><button type="button" (click)="retry()">Tentar carregar categorias novamente</button> }
+                    @if (view.data; as nodes) {
+                        @if (!nodes.length) { <p>Nenhuma categoria disponível.</p> }
+                        <ng-container [ngTemplateOutlet]="branches" [ngTemplateOutletContext]="{ $implicit: nodes }"></ng-container>
+                    }
+                }
+            </nav>
+        </details>
+        @for (group of groups; track group.title) {
+            <details open><summary>{{ group.title }}</summary><ul>@for (item of group.items; track item) { <li>{{ item }}</li> }</ul></details>
+        }
+        <details open>
+            <summary>Atendimento</summary>
+            <p>08:00 às 20:00 — Segunda a Sexta<br>09:00 às 15:00 — Sábado<br>Horário de Brasília (exceto domingo e feriados)</p>
+            <p>Rua Carlos Gomes, 1321 — 9° andar — Centro<br>Limeira/SP — CEP: 13480-010</p>
+            <h3>Central SAC</h3><p>(19) 2114-4444</p><h3>E-mail</h3><p>faleconoscokabum.com.br</p>
+            <button type="button" disabled>ATENDIMENTO INDISPONÍVEL</button>
+        </details>
+    </div>
+    <div class="footer-bottom">
+        <nav aria-label="Mídias sociais">@for (link of social; track link.url) { <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{ link.name }}</a> }</nav>
+        <nav aria-label="Links do catálogo"><a routerLink="/home">Home</a><a routerLink="/catalog">Todos os produtos</a></nav>
+        <small>Projeto demonstrativo de portfólio. Compras indisponíveis.</small>
+    </div>
+</footer>
+<ng-template #branches let-nodes>
+    <ul class="category-tree">
+        @for (node of nodes; track node.id) {
+            <li><a routerLink="/catalog" [queryParams]="{categoryId: node.id}" [attr.data-footer-category-id]="node.id">{{ node.name }}</a>
+                @if (node.children.length) { <ng-container [ngTemplateOutlet]="branches" [ngTemplateOutletContext]="{ $implicit: node.children }"></ng-container> }
+            </li>
+        }
+    </ul>
+</ng-template>
