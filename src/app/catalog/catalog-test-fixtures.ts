@@ -501,6 +501,7 @@ export const examplePage: ProductPage = {
   ]
 };
 export const exampleDetail: ProductDetail = {
+    description: null,
   "product": {
     "id": 1,
     "name": "Processador Aurora 100",
