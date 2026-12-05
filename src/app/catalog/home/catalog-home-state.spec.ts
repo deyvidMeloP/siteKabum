@@ -15,8 +15,8 @@ import { CatalogFooterComponent } from './catalog-footer.component';
 import { CatalogShowcaseComponent } from './catalog-showcase.component';
 import { CatalogCategoriesComponent } from './catalog-categories.component';
 import { CatalogManufacturersComponent } from './catalog-manufacturers.component';
-import { CatalogCarouselComponent } from './catalog-carousel.component';
-import { KabumServiceService } from '../../services/kabum-service.service';
+import { CatalogCarouselComponent } from '../shared/catalog-carousel.component';
+import { CampaignClockService } from '../shared/campaign-clock.service';
 
 @Component({ selector: 'app-catalog-carousel', standalone: true, imports: [NgFor, NgTemplateOutlet], template: '<ng-container *ngFor="let item of items" [ngTemplateOutlet]="itemTemplate" [ngTemplateOutletContext]="{$implicit:item}"></ng-container>' })
 class CarouselContentFixture {
@@ -39,7 +39,7 @@ describe('Home com consultas independentes', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({ imports: [HttpClientTestingModule, RouterTestingModule], providers: [
             { provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' }, { provide: EXPERIMENTAL_CATALOG, useValue: true },
-            { provide: KabumServiceService, useValue: { accountant_Time1: () => '', offerTime1$: of('00D 00 : 00 : 00') } }
+            { provide: CampaignClockService, useValue: { start: () => '', countdown$: of('00D 00 : 00 : 00') } }
         ] });
         for (const component of [CatalogShowcaseComponent, CatalogCategoriesComponent, CatalogManufacturersComponent])
             TestBed.overrideComponent(component, { remove: { imports: [CatalogCarouselComponent] }, add: { imports: [CarouselContentFixture] } });

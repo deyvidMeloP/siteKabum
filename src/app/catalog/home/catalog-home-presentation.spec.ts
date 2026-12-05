@@ -8,7 +8,7 @@ import { CatalogCardComponent } from '../catalog-card.component';
 import { CatalogFooterComponent } from './catalog-footer.component';
 import { CatalogApiService } from '../catalog-api.service';
 import { examplePage, exampleTree } from '../catalog-test-fixtures';
-import { KabumServiceService } from '../../services/kabum-service.service';
+import { CampaignClockService } from '../shared/campaign-clock.service';
 
 describe('Banner declarativo da Home', () => {
     let fixture: ComponentFixture<CatalogHeroComponent>;
@@ -76,7 +76,7 @@ describe('Banner declarativo da Home', () => {
 describe('Cards e prazos da Home', () => {
     beforeEach(() => TestBed.configureTestingModule({ imports: [HttpClientTestingModule, RouterTestingModule] }));
     it('mostra estado expirado sem renovar a oferta', () => {
-        TestBed.overrideProvider(KabumServiceService, { useValue: { accountant_Time1: jasmine.createSpy(), offerTime1$: of('00D 00 : 00 : 00') } });
+        TestBed.overrideProvider(CampaignClockService, { useValue: { start: jasmine.createSpy(), countdown$: of('00D 00 : 00 : 00') } });
         const fixture = TestBed.createComponent(CatalogCampaignClockComponent);
         fixture.detectChanges();
         expect(fixture.nativeElement.textContent).toContain('Campanha encerrada');
@@ -84,25 +84,25 @@ describe('Cards e prazos da Home', () => {
         fixture.destroy();
     });
     it('preserva valor ativo fornecido pelo mecanismo compartilhado', () => {
-        TestBed.overrideProvider(KabumServiceService, { useValue: { accountant_Time1: jasmine.createSpy(), offerTime1$: of('30D 01 : 02 : 03') } });
+        TestBed.overrideProvider(CampaignClockService, { useValue: { start: jasmine.createSpy(), countdown$: of('30D 01 : 02 : 03') } });
         const fixture = TestBed.createComponent(CatalogCampaignClockComponent);
         fixture.detectChanges();
         expect(fixture.nativeElement.textContent).toContain('30D 01 : 02 : 03');
         fixture.destroy();
     });
     it('compartilha consumidores e libera o último sem alterar datas', fakeAsync(() => {
-        const service = TestBed.inject(KabumServiceService);
-        const state = service as unknown as { offerTimers: { consumers: number; interval: ReturnType<typeof setInterval> | undefined }[] };
+        const service = TestBed.inject(CampaignClockService);
+        const state = service as unknown as { consumers: number; interval: ReturnType<typeof setInterval> | undefined };
         const first = TestBed.createComponent(CatalogCampaignClockComponent), second = TestBed.createComponent(CatalogCampaignClockComponent);
         first.detectChanges(); second.detectChanges();
-        expect(state.offerTimers[0].consumers).toBe(2);
-        const interval = state.offerTimers[0].interval;
+        expect(state.consumers).toBe(2);
+        const interval = state.interval;
         first.destroy();
-        expect(state.offerTimers[0].consumers).toBe(1);
-        expect(state.offerTimers[0].interval).toBe(interval);
+        expect(state.consumers).toBe(1);
+        expect(state.interval).toBe(interval);
         second.destroy();
-        expect(state.offerTimers[0].consumers).toBe(0);
-        expect(state.offerTimers[0].interval).toBeUndefined();
+        expect(state.consumers).toBe(0);
+        expect(state.interval).toBeUndefined();
         tick(2000);
     }));
     for (const availability of ['in-stock', 'out-of-stock', 'unknown'] as const) {

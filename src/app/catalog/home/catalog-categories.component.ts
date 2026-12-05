@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CategoryNode } from '../catalog-contracts';
-import { CatalogCarouselComponent } from './catalog-carousel.component';
+import { CatalogCarouselComponent } from '../shared/catalog-carousel.component';
 
 @Component({
     selector: 'app-catalog-categories', standalone: true, imports: [RouterLink, CatalogCarouselComponent],

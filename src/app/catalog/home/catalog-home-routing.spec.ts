@@ -7,7 +7,7 @@ import { of } from 'rxjs';
 import { EXPERIMENTAL_HOME_ROUTES } from '../catalog.routes';
 import { EXPERIMENTAL_CATALOG, experimentalHomeGuard } from '../catalog-access';
 import { API_ORIGIN } from '../../services/api-configuration';
-import { KabumServiceService } from '../../services/kabum-service.service';
+import { CampaignClockService } from '../shared/campaign-clock.service';
 import { exampleDetail, examplePage, exampleTree } from '../catalog-test-fixtures';
 
 @Component({ standalone: true, imports: [RouterOutlet], template: '<router-outlet></router-outlet>' })
@@ -24,7 +24,7 @@ describe('Layout compartilhado da Home experimental', () => {
         ])], providers: [
             { provide: EXPERIMENTAL_CATALOG, useValue: enabled },
             { provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' },
-            { provide: KabumServiceService, useValue: { accountant_Time1: () => '', offerTime1$: of('00D 00 : 00 : 00') } }
+            { provide: CampaignClockService, useValue: { start: () => '', countdown$: of('00D 00 : 00 : 00') } }
         ] });
         fixture = TestBed.createComponent(RouteShellFixture);
         TestBed.inject(ApplicationRef).attachView(fixture.componentRef.hostView);

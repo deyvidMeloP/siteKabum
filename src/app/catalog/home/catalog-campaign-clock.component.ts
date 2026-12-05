@@ -1,7 +1,7 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { defer } from 'rxjs';
-import { KabumServiceService } from '../../services/kabum-service.service';
+import { CampaignClockService } from '../shared/campaign-clock.service';
 
 @Component({
     selector: 'app-catalog-campaign-clock', standalone: true, imports: [AsyncPipe],
@@ -14,9 +14,9 @@ import { KabumServiceService } from '../../services/kabum-service.service';
     styles: [`.campaign-clock { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; } strong { white-space: nowrap; }`]
 })
 export class CatalogCampaignClockComponent {
-    private readonly timers = inject(KabumServiceService);
+    private readonly timers = inject(CampaignClockService);
     readonly countdown$ = defer(() => {
-        this.timers.accountant_Time1();
-        return this.timers.offerTime1$;
+        this.timers.start();
+        return this.timers.countdown$;
     });
 }

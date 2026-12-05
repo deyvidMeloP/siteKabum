@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Subject, startWith, switchMap } from 'rxjs';
 import { CatalogApiService } from '../catalog-api.service';
-import { CatalogCarouselComponent } from './catalog-carousel.component';
+import { CatalogCarouselComponent } from '../shared/catalog-carousel.component';
 import { loadCatalog } from './catalog-load';
 
 @Component({

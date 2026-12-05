@@ -6,7 +6,7 @@ import { Subject, shareReplay, startWith, switchMap } from 'rxjs';
 import { CatalogApiService } from '../catalog-api.service';
 import { CatalogCardComponent } from '../catalog-card.component';
 import { CategoryNode } from '../catalog-contracts';
-import { CatalogCarouselComponent } from './catalog-carousel.component';
+import { CatalogCarouselComponent } from '../shared/catalog-carousel.component';
 import { CatalogCampaignClockComponent } from './catalog-campaign-clock.component';
 import { loadCatalog } from './catalog-load';
 

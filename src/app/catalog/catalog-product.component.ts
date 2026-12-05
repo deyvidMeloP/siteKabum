@@ -8,7 +8,7 @@ import { CatalogCardComponent } from './catalog-card.component';
 import { CatalogGalleryComponent } from './product/catalog-gallery.component';
 import { CatalogProductOfferComponent } from './product/catalog-product-offer.component';
 import { CatalogProductInformationComponent } from './product/catalog-product-information.component';
-import { CatalogCarouselComponent } from './home/catalog-carousel.component';
+import { CatalogCarouselComponent } from './shared/catalog-carousel.component';
 import { categoryPath } from './catalog-category-path';
 import { loadCatalog } from './home/catalog-load';
 import { HttpErrorResponse } from '@angular/common/http';
