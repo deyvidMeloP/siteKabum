@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { CatalogApiService, CatalogProtocolError } from '../catalog-api.service';
-import { EXPERIMENTAL_CATALOG } from '../catalog-access';
+import { CATALOG_ENABLED } from '../catalog-access';
 import { API_ORIGIN } from '../../services/api-configuration';
 import { Showcase } from '../catalog-contracts';
 import { examplePage } from '../catalog-test-fixtures';
@@ -19,7 +19,7 @@ describe('Contratos limitados da Home', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({ imports: [HttpClientTestingModule], providers: [
             { provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' },
-            { provide: EXPERIMENTAL_CATALOG, useValue: true }
+            { provide: CATALOG_ENABLED, useValue: true }
         ] });
         api = TestBed.inject(CatalogApiService);
         http = TestBed.inject(HttpTestingController);
@@ -105,7 +105,7 @@ describe('Contratos limitados da Home', () => {
     });
     it('não consulta Home experimental quando a flag está desativada', () => {
         TestBed.resetTestingModule();
-        TestBed.configureTestingModule({ imports: [HttpClientTestingModule], providers: [{ provide: EXPERIMENTAL_CATALOG, useValue: false }] });
+        TestBed.configureTestingModule({ imports: [HttpClientTestingModule], providers: [{ provide: CATALOG_ENABLED, useValue: false }] });
         http = TestBed.inject(HttpTestingController);
         TestBed.inject(CatalogApiService).showcase('destaque-ninja').subscribe({ error: error => expect(error).toBeTruthy() });
         TestBed.inject(CatalogApiService).manufacturers().subscribe({ error: error => expect(error).toBeTruthy() });

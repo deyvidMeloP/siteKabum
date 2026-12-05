@@ -5,7 +5,7 @@ import { Router, convertToParamMap } from '@angular/router';
 import { CatalogProductSearchComponent } from './catalog-product-search.component';
 import { CatalogApiService } from './catalog-api.service';
 import { API_ORIGIN } from '../services/api-configuration';
-import { EXPERIMENTAL_CATALOG } from './catalog-access';
+import { CATALOG_ENABLED } from './catalog-access';
 import { normalizeSearchText } from './catalog-search-text';
 import { catalogQuery, defaultCatalogState, parseCatalogQuery } from './catalog-query';
 import { examplePage } from './catalog-test-fixtures';
@@ -23,7 +23,7 @@ describe('Texto e URL de pesquisa', () => {
 describe('Sugestões de produtos na Navbar', () => {
     let fixture: ReturnType<typeof TestBed.createComponent<CatalogProductSearchComponent>>, http: HttpTestingController, navigate: jasmine.Spy;
     beforeEach(() => {
-        TestBed.configureTestingModule({imports:[CatalogProductSearchComponent,HttpClientTestingModule,RouterTestingModule],providers:[{provide:API_ORIGIN,useValue:'http://kabum.test.invalid'},{provide:EXPERIMENTAL_CATALOG,useValue:true}]});
+        TestBed.configureTestingModule({imports:[CatalogProductSearchComponent,HttpClientTestingModule,RouterTestingModule],providers:[{provide:API_ORIGIN,useValue:'http://kabum.test.invalid'},{provide:CATALOG_ENABLED,useValue:true}]});
         fixture=TestBed.createComponent(CatalogProductSearchComponent); http=TestBed.inject(HttpTestingController); navigate=spyOn(TestBed.inject(Router),'navigate').and.resolveTo(true); fixture.detectChanges();
     });
     afterEach(() => { fixture.destroy(); http.verify(); });

@@ -6,7 +6,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
 import { CatalogApiService } from '../catalog-api.service';
 import { API_ORIGIN } from '../../services/api-configuration';
-import { EXPERIMENTAL_CATALOG } from '../catalog-access';
+import { CATALOG_ENABLED } from '../catalog-access';
 import { ProductCard, Showcase } from '../catalog-contracts';
 import { examplePage, exampleTree } from '../catalog-test-fixtures';
 import { CatalogHomeComponent } from './catalog-home.component';
@@ -38,7 +38,7 @@ describe('Home com consultas independentes', () => {
     let fixture: ComponentFixture<HomeShellFixture> | ComponentFixture<CatalogShowcaseComponent>;
     beforeEach(() => {
         TestBed.configureTestingModule({ imports: [HttpClientTestingModule, RouterTestingModule], providers: [
-            { provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' }, { provide: EXPERIMENTAL_CATALOG, useValue: true },
+            { provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' }, { provide: CATALOG_ENABLED, useValue: true },
             { provide: CampaignClockService, useValue: { start: () => '', countdown$: of('00D 00 : 00 : 00') } }
         ] });
         for (const component of [CatalogShowcaseComponent, CatalogCategoriesComponent, CatalogManufacturersComponent])

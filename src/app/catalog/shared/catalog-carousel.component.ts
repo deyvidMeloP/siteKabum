@@ -2,6 +2,9 @@ import { NgFor, NgTemplateOutlet } from '@angular/common';
 import { AfterRenderRef, AfterViewInit, ChangeDetectorRef, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, Injector, Input, OnChanges, OnDestroy, TemplateRef, ViewChild, afterNextRender, inject } from '@angular/core';
 import type { Swiper, SwiperOptions } from 'swiper/types';
 import type { SwiperContainer } from 'swiper/element';
+import { register } from 'swiper/element/bundle';
+
+register();
 
 @Component({
     selector: 'app-catalog-carousel',

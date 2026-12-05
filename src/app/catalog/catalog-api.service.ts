@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, defer, map, shareReplay, throwError } from 'rxjs';
 import { API_ORIGIN, createApiBaseUrl } from '../services/api-configuration';
 import { CategoryNode, CategoryDetail, FilterState, ProductPage, ProductDetail, ProductCard, FacetResponse, Manufacturer, Showcase } from './catalog-contracts';
-import { EXPERIMENTAL_CATALOG } from './catalog-access';
+import { CATALOG_ENABLED } from './catalog-access';
 import { catalogQuery } from './catalog-query';
 import { normalizeSearchText } from './catalog-search-text';
 import { validCategories, validCategory, validPage, validDetail, validProducts, validFacets, validManufacturers, validShowcase } from './catalog-validation';
@@ -12,7 +12,7 @@ export class CatalogProtocolError extends Error {
 @Injectable({ providedIn: 'root' })
 export class CatalogApiService {
     private readonly http = inject(HttpClient);
-    private readonly enabled = inject(EXPERIMENTAL_CATALOG);
+    private readonly enabled = inject(CATALOG_ENABLED);
     private readonly base = createApiBaseUrl(inject(API_ORIGIN));
     private readonly tree$ = defer(() => this.read('/categories', validCategories)).pipe(shareReplay({ bufferSize: 1, refCount: true }));
     categories(): Observable<CategoryNode[]> {

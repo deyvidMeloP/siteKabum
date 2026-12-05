@@ -4,7 +4,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { NavigationStart, Router } from '@angular/router';
 import { CatalogNavbarComponent } from './catalog-navbar.component';
 import { CatalogApiService } from './catalog-api.service';
-import { EXPERIMENTAL_CATALOG } from './catalog-access';
+import { CATALOG_ENABLED } from './catalog-access';
 import { API_ORIGIN } from '../services/api-configuration';
 import { Subject } from 'rxjs';
 import { exampleTree } from './catalog-test-fixtures';
@@ -17,7 +17,7 @@ describe('Navbar do catálogo experimental', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({ imports: [CatalogNavbarComponent, HttpClientTestingModule, RouterTestingModule], providers: [
             { provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' },
-            { provide: EXPERIMENTAL_CATALOG, useValue: true }
+            { provide: CATALOG_ENABLED, useValue: true }
         ] });
         events = new Subject<NavigationStart>();
         Object.defineProperty(TestBed.inject(Router), 'events', { get: () => events });
@@ -117,7 +117,7 @@ describe('Navbar do catálogo experimental', () => {
 
 describe('Isolamento da Navbar experimental', () => {
     it('não consulta a API quando a habilitação está desligada', () => {
-        TestBed.configureTestingModule({ imports: [CatalogNavbarComponent, HttpClientTestingModule, RouterTestingModule], providers: [{ provide: EXPERIMENTAL_CATALOG, useValue: false }] });
+        TestBed.configureTestingModule({ imports: [CatalogNavbarComponent, HttpClientTestingModule, RouterTestingModule], providers: [{ provide: CATALOG_ENABLED, useValue: false }] });
         const fixture = TestBed.createComponent(CatalogNavbarComponent), http = TestBed.inject(HttpTestingController);
         fixture.detectChanges();
         http.expectNone(() => true);

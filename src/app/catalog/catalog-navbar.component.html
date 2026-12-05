@@ -13,7 +13,7 @@
             <a routerLink="/catalog">TODOS OS PRODUTOS</a>
             <a routerLink="/catalog" [queryParams]="{sort: 'visits_desc'}">MAIS VISITADOS</a>
             <a routerLink="/home">HOME</a>
-            <span class="experimental">CATÁLOGO EXPERIMENTAL</span>
+            <span class="experimental">CATÁLOGO</span>
         </nav>
     </header>
     <app-catalog-category-menu [nodes]="categories.nodes" [status]="categories.status" [error]="categories.error" [selectedId]="selectedId" (retry)="retry()" (openChange)="menuOpen = $event"></app-catalog-category-menu>

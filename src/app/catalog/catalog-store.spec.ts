@@ -3,7 +3,7 @@ import { HttpClientTestingModule, HttpTestingController } from '@angular/common/
 import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { CatalogFilterStore, SearchView, categoryPath } from './catalog-filter.store';
-import { EXPERIMENTAL_CATALOG } from './catalog-access';
+import { CATALOG_ENABLED } from './catalog-access';
 import { API_ORIGIN } from '../services/api-configuration';
 import { examplePage, exampleTree } from './catalog-test-fixtures';
 import { catalogQuery, defaultCatalogState } from './catalog-query';
@@ -13,7 +13,7 @@ describe('Store com URL como fonte de verdade', () => {
     beforeEach(() => {
         params = new BehaviorSubject(convertToParamMap({ categoryId: '110' }));
         navigate = jasmine.createSpy().and.returnValue(Promise.resolve(true));
-        TestBed.configureTestingModule({ imports: [HttpClientTestingModule], providers: [CatalogFilterStore, { provide: EXPERIMENTAL_CATALOG, useValue: true }, { provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' }, { provide: ActivatedRoute, useValue: { queryParamMap: params, snapshot: { get queryParamMap() {
+        TestBed.configureTestingModule({ imports: [HttpClientTestingModule], providers: [CatalogFilterStore, { provide: CATALOG_ENABLED, useValue: true }, { provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' }, { provide: ActivatedRoute, useValue: { queryParamMap: params, snapshot: { get queryParamMap() {
                                 return params.value;
                             } } } }, { provide: Router, useValue: { navigate } }] });
         store = TestBed.inject(CatalogFilterStore);

@@ -4,25 +4,23 @@ import { HttpClientTestingModule, HttpTestingController } from '@angular/common/
 import { Router, RouterOutlet } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of } from 'rxjs';
-import { EXPERIMENTAL_HOME_ROUTES } from '../catalog.routes';
-import { EXPERIMENTAL_CATALOG, experimentalHomeGuard } from '../catalog-access';
+import { CATALOG_ROUTES } from '../catalog.routes';
+import { CATALOG_ENABLED, catalogEnabledGuard, CatalogDisabledComponent } from '../catalog-access';
 import { API_ORIGIN } from '../../services/api-configuration';
 import { CampaignClockService } from '../shared/campaign-clock.service';
 import { exampleDetail, examplePage, exampleTree } from '../catalog-test-fixtures';
 
 @Component({ standalone: true, imports: [RouterOutlet], template: '<router-outlet></router-outlet>' })
 class RouteShellFixture {}
-@Component({ standalone: true, template: '<p data-legacy-home>Home normal</p>' })
-class NormalHomeFixture {}
 
 describe('Layout compartilhado da Home experimental', () => {
     let fixture: ComponentFixture<RouteShellFixture>, http: HttpTestingController, router: Router;
     function setup(enabled: boolean): void {
         TestBed.configureTestingModule({ imports: [HttpClientTestingModule, RouterTestingModule.withRoutes([
-            { path: '', canMatch: [experimentalHomeGuard], children: EXPERIMENTAL_HOME_ROUTES },
-            { path: 'home', component: NormalHomeFixture }
+            { path: 'catalog-disabled', component: CatalogDisabledComponent },
+            { path: '', canMatch: [catalogEnabledGuard], children: CATALOG_ROUTES }
         ])], providers: [
-            { provide: EXPERIMENTAL_CATALOG, useValue: enabled },
+            { provide: CATALOG_ENABLED, useValue: enabled },
             { provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' },
             { provide: CampaignClockService, useValue: { start: () => '', countdown$: of('00D 00 : 00 : 00') } }
         ] });
@@ -75,10 +73,11 @@ describe('Layout compartilhado da Home experimental', () => {
         http.expectNone(request => request.url.endsWith('/categories') || request.method === 'POST');
         fixture.destroy();
     }));
-    it('normal usa a Home legada sem adquirir metadados experimentais', fakeAsync(() => {
+    it('bloqueio apresenta indisponibilidade sem adquirir dados ou retornar ao legado', fakeAsync(() => {
         setup(false);
         navigate('/home');
-        expect(fixture.nativeElement.querySelector('[data-legacy-home]')).toBeTruthy();
+        expect(fixture.nativeElement.textContent).toContain('Catálogo indisponível');
+        expect(router.url).toBe('/catalog-disabled');
         expect(fixture.nativeElement.querySelector('app-catalog-home')).toBeNull();
         http.expectNone(() => true);
     }));

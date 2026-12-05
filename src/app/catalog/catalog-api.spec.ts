@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { CatalogApiService, CatalogProtocolError } from './catalog-api.service';
 import { API_ORIGIN } from '../services/api-configuration';
-import { EXPERIMENTAL_CATALOG } from './catalog-access';
+import { CATALOG_ENABLED } from './catalog-access';
 import { defaultCatalogState } from './catalog-query';
 import { exampleTree, examplePage, exampleDetail } from './catalog-test-fixtures';
 import { validCategories, validDetail, validPage } from './catalog-validation';
@@ -10,7 +10,7 @@ describe('API tipada do catálogo experimental', () => {
     let api: CatalogApiService, http: HttpTestingController;
     const base = 'http://kabum.test.invalid/api/catalog';
     beforeEach(() => {
-        TestBed.configureTestingModule({ imports: [HttpClientTestingModule], providers: [{ provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' }, { provide: EXPERIMENTAL_CATALOG, useValue: true }] });
+        TestBed.configureTestingModule({ imports: [HttpClientTestingModule], providers: [{ provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' }, { provide: CATALOG_ENABLED, useValue: true }] });
         api = TestBed.inject(CatalogApiService);
         http = TestBed.inject(HttpTestingController);
     });
@@ -116,7 +116,7 @@ describe('API tipada do catálogo experimental', () => {
 });
 describe('Catálogo desativado', () => {
     it('não faz HTTP novo quando a flag está desligada', () => {
-        TestBed.configureTestingModule({ imports: [HttpClientTestingModule], providers: [{ provide: EXPERIMENTAL_CATALOG, useValue: false }] });
+        TestBed.configureTestingModule({ imports: [HttpClientTestingModule], providers: [{ provide: CATALOG_ENABLED, useValue: false }] });
         const api = TestBed.inject(CatalogApiService), http = TestBed.inject(HttpTestingController);
         let count = 0;
         api.search(defaultCatalogState()).subscribe({ error: () => count++ });

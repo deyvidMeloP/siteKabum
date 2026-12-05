@@ -5,7 +5,7 @@ import { ActivatedRoute, NavigationCancel, NavigationEnd, NavigationStart, Route
 import { RouterTestingModule } from '@angular/router/testing';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { CatalogProductComponent } from './catalog-product.component';
-import { EXPERIMENTAL_CATALOG } from './catalog-access';
+import { CATALOG_ENABLED } from './catalog-access';
 import { API_ORIGIN } from '../services/api-configuration';
 import { exampleDetail } from './catalog-test-fixtures';
 describe('Abertura e ciclo de vida do detalhe por ID', () => {
@@ -18,7 +18,7 @@ describe('Abertura e ciclo de vida do detalhe por ID', () => {
         query = new BehaviorSubject(convertToParamMap({ categoryId: '110' }));
         events = new Subject();
         pending = null;
-        TestBed.configureTestingModule({ imports: [CatalogProductComponent, HttpClientTestingModule, RouterTestingModule], providers: [{ provide: EXPERIMENTAL_CATALOG, useValue: true }, { provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' }, { provide: ActivatedRoute, useValue: { paramMap: params, queryParamMap: query } }] });
+        TestBed.configureTestingModule({ imports: [CatalogProductComponent, HttpClientTestingModule, RouterTestingModule], providers: [{ provide: CATALOG_ENABLED, useValue: true }, { provide: API_ORIGIN, useValue: 'http://kabum.test.invalid' }, { provide: ActivatedRoute, useValue: { paramMap: params, queryParamMap: query } }] });
         TestBed.overrideComponent(CatalogProductComponent, { set: { template: '@if (view$ | async; as view) { @if (view.product.detail; as detail) { <article #detailRoot>{{detail.product.name}}</article> } }' } });
         const router = TestBed.inject(Router);
         Object.defineProperty(router, 'events', { get: () => events });
