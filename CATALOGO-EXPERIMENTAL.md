@@ -1,12 +1,12 @@
-# Catálogo Angular experimental
+# Catálogo Angular local
 
-A nova implementação está em src/app/catalog. As rotas antigas continuam disponíveis; a Home experimental usa o layout novo; o corte definitivo do legado e ProductMain será separado. Não há redirecionamento por nomes ambíguos.
+A aplicação local possui uma única arquitetura em src/app/catalog. Home, Navbar, Footer, busca, filtros e detalhe usam contratos por ID. Os componentes e serviços antigos foram retirados desta proposta. Endereços /Filter e /Product apresentam indisponibilidade explícita; não há resolução por nomes nem aquisição de coleções antigas.
 
 ## Executar
 
 Use o backend versionado com perfil local, Hibernate validate e KABUM_CATALOG_ENABLED=true, KABUM_CATALOG_EXPERIMENTAL=true e KABUM_ISOLATED_DATABASE=true. KABUM_TEST_DB_* deve apontar exclusivamente para o cluster experimental autorizado 127.0.0.1:5434/kabum_test. Credenciais são fornecidas fora do Git. Não reprovisione o cluster existente nem reutilize Neon/5432/5433.
 
-Execute ng serve --configuration experimental. Abra /home ou /catalog. Home, catálogo e detalhes compartilham o cabeçalho e o rodapé nesse modo. Development, production e test permanecem sem habilitação; a guarda apresenta /catalog-disabled e nenhum fallback de API é feito. A configuração experimental só é aceita com production=false e origem HTTP loopback. Não é uma autorização de deploy.
+Execute ng serve --configuration development; experimental permanece como configuração equivalente para o laboratório. Abra /home, /catalog ou /catalog/products/ID. As duas configurações locais exigem production=false, catalogEnabled=true e origem HTTP(S) loopback válida. Production permanece bloqueada em /catalog-disabled, sem montar layout, iniciar HTTP ou retornar ao legado. A origem publicada armazenada não foi alterada e não é consultada. Não é autorização de deploy.
 
 ## Responsabilidades
 
@@ -14,7 +14,7 @@ Execute ng serve --configuration experimental. Abra /home ou /catalog. Home, cat
 - CatalogApiService usa API_ORIGIN e HttpParams. A pesquisa retorna página, total, limites e facetas em uma requisição com includeFacets=true. A árvore concluída é reutilizada durante a instância da aplicação; erros não são cacheados. Recarregar a página atualiza os metadados. Não há cache de resultados.
 - catalog-query converte ParamMap em estado validado e parâmetros canônicos. CatalogFilterStore usa a URL como única fonte dos critérios, com switchMap, catchError interno e takeUntilDestroyed. Não há snapshots paralelos nem localStorage. A árvore só serve para apresentação/breadcrumbs, nunca para filtrar produtos.
 - CatalogPage coordena estados e paginação real. Tree, Facet, Range e Card apresentam os DTOs. Range mantém apenas o rascunho do formulário; Aplicar confirma na URL e evita requisições por tecla ou arraste. Categorias e facetas não dependem de IDs especiais/profundidade fixa.
-- CatalogProduct coordena o detalhe completo por ID, com galeria/zoom, preço/estoque, atributos/descrição, breadcrumbs e relacionados compartilhados. Ver DETALHES-CATALOGO.md. Os controles comerciais indisponíveis são explícitos; ProductMain antigo permanece apenas no caminho legado.
+- CatalogProduct coordena o detalhe completo por ID, com galeria/zoom, preço/estoque, atributos/descrição, breadcrumbs e relacionados compartilhados. Ver DETALHES-CATALOGO.md. Os controles comerciais indisponíveis são explícitos; ProductMain antigo foi removido da proposta.
 
 ## URL e filtros
 
@@ -32,7 +32,7 @@ Cards são links nativos por ID e não enviam POST. Após detalhe válido, rende
 
 ## Corte posterior
 
-Após migrar os consumidores e aprovar produção, retirar os algoritmos e arquivos legados de ProductFilter, category-relations e ProductFilterStateService, além dos resolvedores textuais que ficarem sem consumidor. Ainda não foram apagados: as rotas antigas dependem deles. Migrar menus e destaques para IDs/árvore e configuração editorial própria; migrar galeria/zoom completos sem reintroduzir coleções inteiras. Não achatar a taxonomia para três níveis.
+ProductFilter, ProductFilterStateService, resolvedores textuais e comandos de cores/visibilidade foram removidos após migrar seus consumidores. A taxonomia continua com profundidade variável. O relatório externo registra cada teste retirado ou adaptado e os conflitos com alterações locais preservadas.
 
 As duas limitações históricas de arraste por mouse em Mais Procurados pertencem ao BannerPair legado. A Home experimental usa carrosséis locais com mouse/toque habilitados; as provas específicas estão no relatório externo. A página de filtros mantém sua grade de cards. Leitores de tela/dispositivos físicos, migração monetária física e regras Prime/cartão continuam pendentes. As evidências de testes e limites pertencem ao relatório externo da execução; não significam validação do Neon ou catálogo comercial.
 
@@ -42,8 +42,16 @@ O cabeçalho de /catalog utiliza CatalogNavbarComponent e CatalogCategoryMenuCom
 
 O diálogo nativo mantém o conteúdo de fundo inerte, gerencia Escape e limita o foco. A estratégia de bloqueio de rolagem do CDK já instalado preserva a posição e é liberada ao fechar, redimensionar ou destruir. Não foram acrescentados estilos globais. A árvore é a mesma instância compartilhada pelo CatalogApiService; abrir menus não faz novos GETs. Erros têm retry explícito. Metadados concluídos são atualizados por recarga da aplicação, conforme o contrato de cache existente.
 
-A Navbar compartilha busca textual de produtos e diálogo de categorias entre Home, catálogo e detalhe. Builds normais preservam os componentes antigos. Ver HOME-EXPERIMENTAL.md para vitrines, contratos e dependências remanescentes.
+A Navbar compartilha busca textual de produtos e diálogo de categorias entre Home, catálogo e detalhe. Development e experimental usam exclusivamente esses consumidores. Ver HOME-EXPERIMENTAL.md para vitrines, contratos e dependências remanescentes.
 
 ## Pesquisa de produtos
 
-A Navbar experimental agora consulta sugestões limitadas no servidor e envia q à página. Busca de categorias permanece no diálogo. Ver [BUSCA-CATALOGO.md](BUSCA-CATALOGO.md) para limites, semântica, URL, facetas e navegação. A Home experimental utiliza a mesma busca; a Home normal permanece legada.
+A Navbar experimental agora consulta sugestões limitadas no servidor e envia q à página. Busca de categorias permanece no diálogo. Ver [BUSCA-CATALOGO.md](BUSCA-CATALOGO.md) para limites, semântica, URL, facetas e navegação. A Home usa a mesma busca em development e experimental; não há Home legada nesta proposta.
+
+## Recursos compartilhados e dependências
+
+CampaignClockService mantém somente a campanha consumida pela Home, com prazo versionado 2025-01-06T09:59:47, emissão imediata, um intervalo compartilhado, suspensão no último consumidor, retomada pelo mesmo prazo e encerramento. Os antigos relógios 2/3 não têm consumidores. A política mensal local do usuário não foi sobrescrita; sua adaptação fica separada da proposta canônica.
+
+CatalogCarousel está em catalog/shared e registra os elementos Swiper pelo pacote npm. Não há Swiper de CDN, scripts globais antigos, Material no bootstrap ou schema global. CDK continua necessário para foco, breakpoint e scroll de modais. A limpeza de package.json/package-lock.json é separada, sem atualizar versões retidas. Lodash permanece transitivo de ferramentas; animations permanece peer opcional do platform-browser, sem import da aplicação.
+
+Builds escrevem por padrão em dist/site_venda; docs não é alvo de build. Nenhuma exclusão local de docs integra a proposta. Testes incluem todas as suítes restantes em tsconfig.ui.spec.json. A saída externa contém evidências reais e limites; não há ativação de produção.

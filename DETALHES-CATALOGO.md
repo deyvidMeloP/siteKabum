@@ -16,7 +16,7 @@ Valores monetários são strings do backend. advertisedPrice usa CatalogMoneyPip
 
 Compra, carrinho, favoritos, Prime/cartão/parcelamento, CEP, frete e ofertas alternativas estão indisponíveis. Não há escrita comercial nem simulação de sucesso, avaliações inventadas ou vendedor inferido de delivery.
 
-Atributos enum múltiplo, número/unidade e texto são dinâmicos, sem grupos inventados por nome. Não há metadado de grupo suficiente para agrupar. Descrição é texto puro independente, interpolado com segurança e quebras preservadas; ausência tem mensagem própria. O backend novo exige a proposta SQL 09, que deve ser revisada/preparada conscientemente. Ela não fica instalada permanentemente nesta tarefa; não iniciar o novo backend experimental sem essa preparação autorizada.
+Atributos enum múltiplo, número/unidade e texto são dinâmicos, sem grupos inventados por nome. Não há metadado de grupo suficiente para agrupar. Descrição é texto puro independente, interpolado com segurança e quebras preservadas; ausência tem mensagem própria. O backend exige 09 já consolidada no laboratório aprovado, juntamente com 05/07/08. Confirme identidade e presença antes de iniciar; não reaplique scripts ou fixtures.
 
 ## Estado e visitas
 
@@ -26,7 +26,7 @@ A visita preserva scheduleVisit: uma tentativa após detalhe válido renderizado
 
 ## Coexistência e retirada futura
 
-Development/production normais preservam ProductMain e rotas antigas. Não há fallback silencioso. Após corte explícito e auditoria dos consumidores, podem ser retirados ProductMain, seus Swipers/IntersectionObserver/timers 2/3, resolvedores textuais e métodos de detalhe/imagens/departamentos do serviço legado. ProductPage/ProductPrincipal são placeholders; confirmar imports/rotas antes de removê-los. ng-magnizoom, ng-magnify, ngx-image-zoom, scripts swiper_ProductMain/siblings e CSS CDN só podem sair após confirmar uso global. Esta tarefa não remove dependências, arquivos ou datas.
+Development e experimental utilizam apenas o detalhe por ID. ProductMain, ProductPage/ProductPrincipal, resolvedores, métodos legados e scripts de Swiper foram retirados desta proposta após auditoria. Production mostra indisponibilidade sem fallback. Galeria e carrossel mantêm mecanismos distintos, e o carrossel está em catalog/shared. A limpeza de dependências é um patch separado; a data versionada da campanha não mudou.
 
 Leitores de tela, dispositivos físicos, imagens/conteúdo comercial, políticas de compra e migração monetária física continuam pendentes. Evidências e resultados efetivamente executados ficam no relatório externo, sem certificação WCAG ou produção.
 
