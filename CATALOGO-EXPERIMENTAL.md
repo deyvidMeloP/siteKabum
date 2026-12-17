@@ -55,3 +55,5 @@ CampaignClockService mantém somente a campanha consumida pela Home, com prazo v
 CatalogCarousel está em catalog/shared e registra os elementos Swiper pelo pacote npm. Não há Swiper de CDN, scripts globais antigos, Material no bootstrap ou schema global. CDK continua necessário para foco, breakpoint e scroll de modais. A limpeza de package.json/package-lock.json é separada, sem atualizar versões retidas. Lodash permanece transitivo de ferramentas; animations permanece peer opcional do platform-browser, sem import da aplicação.
 
 Builds escrevem por padrão em dist/site_venda; docs não é alvo de build. Nenhuma exclusão local de docs integra a proposta. Testes incluem todas as suítes restantes em tsconfig.ui.spec.json. A saída externa contém evidências reais e limites; não há ativação de produção.
+
+Condições globais demonstrativas de Pix/cartão e parcelas: [PRECOS-CONDICOES.md](PRECOS-CONDICOES.md). Os valores são calculados pelo backend; o anunciado continua o preço principal e dos filtros.
