@@ -1,0 +1,40 @@
+<div class="prices" [class.compact]="compact">
+    @if (terms.referencePrice) {
+        <span class="reference">Referência: <del>{{ terms.referencePrice.amount | catalogMoney }}</del></span>
+        @if (terms.discountPercent && terms.discountPercent !== '0') { <span class="discount">{{ terms.discountPercent | catalogDecimal }}% de desconto no anunciado</span> }
+    }
+    <strong class="price">{{ product.advertisedPrice.amount | catalogMoney }}</strong>
+    <span class="basis">Preço anunciado · referência dos filtros</span>
+    @if (compact) {
+        @if (terms.pix; as pix) { <span class="pix">Pix: {{ pix.total.amount | catalogMoney }}</span> }
+        @if (terms.card; as card) {
+            <span class="card-total">Cartão: {{ card.total.amount | catalogMoney }}</span>
+            @if (plan; as selected) {
+                <span class="installments">Sem juros: @for (group of selected.groups; track $index) { <span>{{ group.quantity }} × {{ group.amount.amount | catalogMoney }}@if (!$last) { + }</span> }</span>
+            }
+        }
+    } @else {
+        @if (terms.status === 'AVAILABLE') {
+            <details class="payment-details">
+                <summary>Ver condições de Pix e cartão</summary>
+                @if (terms.pix; as pix) {
+                    <p class="pix">Pix: <strong>{{ pix.total.amount | catalogMoney }}</strong></p>
+                    <p>{{ pix.discountPercent | catalogDecimal }}% de redução efetiva sobre o anunciado, após arredondamento.</p>
+                }
+                @if (terms.card; as card) {
+                    <p class="card-total">Total no cartão: <strong>{{ card.total.amount | catalogMoney }}</strong></p>
+                    <label>Parcelamento sem juros
+                        <select #plans aria-label="Parcelamento sem juros" (change)="selectPlan(plans.value)">
+                            @for (option of card.plans; track option.count) { <option [value]="option.count" [selected]="option.count === selectedCount">{{ option.count }}@if (option.count === 1) { pagamento à vista } @else { parcelas }</option> }
+                        </select>
+                    </label>
+                    @if (plan; as selected) {
+                        <p class="installments" aria-live="polite">@for (group of selected.groups; track $index) { <span>{{ group.quantity }} × {{ group.amount.amount | catalogMoney }}@if (!$last) { + }</span> } · sem juros</p>
+                        @if (selected.groups.length > 1) { <p>As primeiras {{ selected.groups[0].quantity }} parcelas recebem um centavo adicional. A soma é igual ao total.</p> }
+                    }
+                }
+            </details>
+        }
+    }
+    @if (unavailable) { <span class="terms-unavailable">{{ unavailable }}</span> }
+</div>

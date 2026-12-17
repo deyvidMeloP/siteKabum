@@ -2,16 +2,15 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProductCard } from './catalog-contracts';
 import { CatalogQueryParams } from './catalog-query';
-import { CatalogMoneyPipe } from './catalog-money.pipe';
+import { CatalogPricesComponent } from './shared/catalog-prices.component';
 @Component({
-    selector: 'app-catalog-card', standalone: true, imports: [RouterLink, CatalogMoneyPipe], template: `
+    selector: 'app-catalog-card', standalone: true, imports: [RouterLink, CatalogPricesComponent], template: `
   <a class="card" [class.home-card]="variant === 'home'" [routerLink]="['/catalog/products', product.id]" [queryParams]="query" [attr.data-product-id]="product.id">
     @if (product.imageUrl && !imageFailed) { <img [src]="product.imageUrl" [alt]="product.name" (error)="imageFailed = true" loading="lazy" width="240" height="180"> }
     @else { <div class="missing-image">Imagem indisponível</div> }
     <span class="maker">{{ product.manufacturer?.name }}</span>
     <h2>{{ product.name }}</h2>
-    <strong class="price">{{ product.advertisedPrice.amount | catalogMoney }}</strong>
-    <span class="cash">Preço principal à vista</span>
+    <app-catalog-prices [product]="product" [compact]="true" />
     <span class="availability">{{ product.availability === 'in-stock' ? 'Em estoque' : product.availability === 'out-of-stock' ? 'Indisponível' : 'Estoque não informado' }}</span>
     <span class="details">Ver detalhes <span aria-hidden="true">→</span></span>
   </a>`, styles: [`
