@@ -13,6 +13,22 @@ const nullableNumber = (v: unknown) => v === null || numberText(v);
 const category = (v: unknown) => record(v) && id(v['id']) && text(v['name']) && v['name'].trim().length > 0 && text(v['slug']) && (v['parentId'] === null || id(v['parentId'])) && count(v['displayOrder']) && (v['imageUrl'] === undefined || optionalText(v['imageUrl']));
 const manufacturer = (v: unknown) => v === null || record(v) && id(v['id']) && text(v['name']) && text(v['slug']) && optionalText(v['logoUrl']) && optionalText(v['secondaryLogoUrl']);
 const price = (v: unknown, basis: Price['basis']) => record(v) && v['basis'] === basis && v['currency'] === 'BRL' && nullableNumber(v['amount']) && nullableNumber(v['discountPercent']) && (basis !== 'ADVERTISED_CASH' || v['amount'] === null || text(v['amount']) && /^(0|[1-9][0-9]*)(\.[0-9]{1,2})?$/.test(v['amount']));
+const paymentAmount = (v: unknown) => record(v) && v['currency'] === 'BRL' && text(v['amount']) && /^(?:(0|[1-9][0-9]{0,11})\.[0-9]{2}|1000000000000\.00)$/.test(v['amount']);
+const percentage = (v: unknown) => text(v) && /^(?:[0-9]|[1-9][0-9])(?:\.[0-9]{1,2})?$|^100(?:\.0{1,2})?$/.test(v);
+export function validCommercial(v: unknown): boolean {
+    if (!record(v) || v['demonstrative'] !== true || !['AVAILABLE', 'NO_PRICE', 'ZERO_PRICE', 'OUT_OF_STOCK', 'UNKNOWN_STOCK', 'DISABLED'].includes(String(v['status']))
+        || !(v['referencePrice'] === null || paymentAmount(v['referencePrice'])) || !(v['discountPercent'] === null || percentage(v['discountPercent']))) return false;
+    if (v['status'] !== 'AVAILABLE') return v['pix'] === null && v['card'] === null;
+    if (v['pix'] === null && v['card'] === null) return false;
+    if (v['pix'] !== null && !(record(v['pix']) && paymentAmount(v['pix']['total']) && percentage(v['pix']['discountPercent']))) return false;
+    if (v['card'] === null) return true;
+    const card = v['card'];
+    return record(card) && paymentAmount(card['total']) && Array.isArray(card['plans']) && card['plans'].length >= 1 && card['plans'].length <= 12
+        && card['plans'].every((plan: unknown, index: number) => record(plan) && plan['count'] === index + 1 && Array.isArray(plan['groups'])
+            && plan['groups'].length >= 1 && plan['groups'].length <= 2
+            && plan['groups'].every((group: unknown) => record(group) && count(group['quantity']) && Number(group['quantity']) >= 1 && Number(group['quantity']) <= 12 && paymentAmount(group['amount']))
+            && plan['groups'].reduce((sum: number, group: ObjectValue) => sum + Number(group['quantity']), 0) === plan['count']);
+}
 const option = (v: unknown) => record(v) && id(v['id']) && text(v['label']) && count(v['count']) && typeof v['selected'] === 'boolean';
 export function validCategories(value: unknown): value is CategoryNode[] {
     if (!Array.isArray(value))
@@ -35,7 +51,7 @@ export function validCategories(value: unknown): value is CategoryNode[] {
     return true;
 }
 export const validCategory = (v: unknown): v is CategoryDetail => category(v) && record(v) && Array.isArray(v['breadcrumbs']) && v['breadcrumbs'].every(category) && Array.isArray(v['children']) && v['children'].every(category) && typeof v['includeDescendantsDefault'] === 'boolean';
-export const validProduct = (v: unknown): v is ProductCard => record(v) && id(v['id']) && text(v['name']) && v['name'].trim().length > 0 && text(v['canonicalSlug']) && optionalText(v['imageUrl']) && price(v['basePrice'], 'BASE') && price(v['advertisedPrice'], 'ADVERTISED_CASH') && ['in-stock', 'out-of-stock', 'unknown'].includes(String(v['availability'])) && (v['stockQuantity'] === null || count(v['stockQuantity'])) && (v['stockQuantity'] === null ? v['availability'] === 'unknown' : v['stockQuantity'] === 0 ? v['availability'] === 'out-of-stock' : v['availability'] === 'in-stock') && count(v['visits']) && category(v['primaryCategory']) && manufacturer(v['manufacturer']);
+export const validProduct = (v: unknown): v is ProductCard => record(v) && id(v['id']) && text(v['name']) && v['name'].trim().length > 0 && text(v['canonicalSlug']) && optionalText(v['imageUrl']) && price(v['basePrice'], 'BASE') && price(v['advertisedPrice'], 'ADVERTISED_CASH') && ['in-stock', 'out-of-stock', 'unknown'].includes(String(v['availability'])) && (v['stockQuantity'] === null || count(v['stockQuantity'])) && (v['stockQuantity'] === null ? v['availability'] === 'unknown' : v['stockQuantity'] === 0 ? v['availability'] === 'out-of-stock' : v['availability'] === 'in-stock') && validCommercial(v['commercial']) && count(v['visits']) && category(v['primaryCategory']) && manufacturer(v['manufacturer']);
 export const validProducts = (v: unknown): v is ProductCard[] => Array.isArray(v) && v.every(validProduct) && new Set(v.map(p => p.id)).size === v.length;
 export const validManufacturers = (v: unknown): v is Manufacturer[] => Array.isArray(v) && v.every(item => item !== null && manufacturer(item)) && new Set(v.map(item => item.id)).size === v.length;
 export const validShowcase = (v: unknown): v is Showcase => record(v) && text(v['key']) && /^[a-z][a-z0-9-]{0,63}$/.test(v['key'])

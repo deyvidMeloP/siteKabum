@@ -171,6 +171,206 @@ export const examplePage: ProductPage = {
         "parentId": 100,
         "displayOrder": 0,
         "imageUrl": null
+      },
+      "commercial": {
+        "demonstrative": true,
+        "status": "AVAILABLE",
+        "referencePrice": {
+          "amount": "199.99",
+          "currency": "BRL"
+        },
+        "discountPercent": "10.5",
+        "pix": {
+          "total": {
+            "amount": "170.04",
+            "currency": "BRL"
+          },
+          "discountPercent": "5"
+        },
+        "card": {
+          "total": {
+            "amount": "178.99",
+            "currency": "BRL"
+          },
+          "plans": [
+            {
+              "count": 1,
+              "groups": [
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "178.99",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 2,
+              "groups": [
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "89.50",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "89.49",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 3,
+              "groups": [
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "59.67",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 2,
+                  "amount": {
+                    "amount": "59.66",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 4,
+              "groups": [
+                {
+                  "quantity": 3,
+                  "amount": {
+                    "amount": "44.75",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "44.74",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 5,
+              "groups": [
+                {
+                  "quantity": 4,
+                  "amount": {
+                    "amount": "35.80",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "35.79",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 6,
+              "groups": [
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "29.84",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 5,
+                  "amount": {
+                    "amount": "29.83",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 7,
+              "groups": [
+                {
+                  "quantity": 7,
+                  "amount": {
+                    "amount": "25.57",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 8,
+              "groups": [
+                {
+                  "quantity": 3,
+                  "amount": {
+                    "amount": "22.38",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 5,
+                  "amount": {
+                    "amount": "22.37",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 9,
+              "groups": [
+                {
+                  "quantity": 7,
+                  "amount": {
+                    "amount": "19.89",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 2,
+                  "amount": {
+                    "amount": "19.88",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 10,
+              "groups": [
+                {
+                  "quantity": 9,
+                  "amount": {
+                    "amount": "17.90",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "17.89",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -207,6 +407,189 @@ export const examplePage: ProductPage = {
         "parentId": 100,
         "displayOrder": 0,
         "imageUrl": null
+      },
+      "commercial": {
+        "demonstrative": true,
+        "status": "AVAILABLE",
+        "referencePrice": null,
+        "discountPercent": null,
+        "pix": {
+          "total": {
+            "amount": "284.91",
+            "currency": "BRL"
+          },
+          "discountPercent": "5"
+        },
+        "card": {
+          "total": {
+            "amount": "299.90",
+            "currency": "BRL"
+          },
+          "plans": [
+            {
+              "count": 1,
+              "groups": [
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "299.90",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 2,
+              "groups": [
+                {
+                  "quantity": 2,
+                  "amount": {
+                    "amount": "149.95",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 3,
+              "groups": [
+                {
+                  "quantity": 2,
+                  "amount": {
+                    "amount": "99.97",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "99.96",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 4,
+              "groups": [
+                {
+                  "quantity": 2,
+                  "amount": {
+                    "amount": "74.98",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 2,
+                  "amount": {
+                    "amount": "74.97",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 5,
+              "groups": [
+                {
+                  "quantity": 5,
+                  "amount": {
+                    "amount": "59.98",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 6,
+              "groups": [
+                {
+                  "quantity": 2,
+                  "amount": {
+                    "amount": "49.99",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 4,
+                  "amount": {
+                    "amount": "49.98",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 7,
+              "groups": [
+                {
+                  "quantity": 2,
+                  "amount": {
+                    "amount": "42.85",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 5,
+                  "amount": {
+                    "amount": "42.84",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 8,
+              "groups": [
+                {
+                  "quantity": 6,
+                  "amount": {
+                    "amount": "37.49",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 2,
+                  "amount": {
+                    "amount": "37.48",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 9,
+              "groups": [
+                {
+                  "quantity": 2,
+                  "amount": {
+                    "amount": "33.33",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 7,
+                  "amount": {
+                    "amount": "33.32",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 10,
+              "groups": [
+                {
+                  "quantity": 10,
+                  "amount": {
+                    "amount": "29.99",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -243,6 +626,213 @@ export const examplePage: ProductPage = {
         "parentId": 100,
         "displayOrder": 0,
         "imageUrl": null
+      },
+      "commercial": {
+        "demonstrative": true,
+        "status": "AVAILABLE",
+        "referencePrice": {
+          "amount": "499.01",
+          "currency": "BRL"
+        },
+        "discountPercent": "7.25",
+        "pix": {
+          "total": {
+            "amount": "439.69",
+            "currency": "BRL"
+          },
+          "discountPercent": "5"
+        },
+        "card": {
+          "total": {
+            "amount": "462.83",
+            "currency": "BRL"
+          },
+          "plans": [
+            {
+              "count": 1,
+              "groups": [
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "462.83",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 2,
+              "groups": [
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "231.42",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "231.41",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 3,
+              "groups": [
+                {
+                  "quantity": 2,
+                  "amount": {
+                    "amount": "154.28",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "154.27",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 4,
+              "groups": [
+                {
+                  "quantity": 3,
+                  "amount": {
+                    "amount": "115.71",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "115.70",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 5,
+              "groups": [
+                {
+                  "quantity": 3,
+                  "amount": {
+                    "amount": "92.57",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 2,
+                  "amount": {
+                    "amount": "92.56",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 6,
+              "groups": [
+                {
+                  "quantity": 5,
+                  "amount": {
+                    "amount": "77.14",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "77.13",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 7,
+              "groups": [
+                {
+                  "quantity": 6,
+                  "amount": {
+                    "amount": "66.12",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "66.11",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 8,
+              "groups": [
+                {
+                  "quantity": 3,
+                  "amount": {
+                    "amount": "57.86",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 5,
+                  "amount": {
+                    "amount": "57.85",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 9,
+              "groups": [
+                {
+                  "quantity": 5,
+                  "amount": {
+                    "amount": "51.43",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 4,
+                  "amount": {
+                    "amount": "51.42",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            },
+            {
+              "count": 10,
+              "groups": [
+                {
+                  "quantity": 3,
+                  "amount": {
+                    "amount": "46.29",
+                    "currency": "BRL"
+                  }
+                },
+                {
+                  "quantity": 7,
+                  "amount": {
+                    "amount": "46.28",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -273,6 +863,39 @@ export const examplePage: ProductPage = {
         "parentId": 100,
         "displayOrder": 0,
         "imageUrl": null
+      },
+      "commercial": {
+        "demonstrative": true,
+        "status": "AVAILABLE",
+        "referencePrice": null,
+        "discountPercent": null,
+        "pix": {
+          "total": {
+            "amount": "0.01",
+            "currency": "BRL"
+          },
+          "discountPercent": "0"
+        },
+        "card": {
+          "total": {
+            "amount": "0.01",
+            "currency": "BRL"
+          },
+          "plans": [
+            {
+              "count": 1,
+              "groups": [
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "0.01",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -303,6 +926,39 @@ export const examplePage: ProductPage = {
         "parentId": 100,
         "displayOrder": 0,
         "imageUrl": null
+      },
+      "commercial": {
+        "demonstrative": true,
+        "status": "AVAILABLE",
+        "referencePrice": null,
+        "discountPercent": null,
+        "pix": {
+          "total": {
+            "amount": "0.02",
+            "currency": "BRL"
+          },
+          "discountPercent": "0"
+        },
+        "card": {
+          "total": {
+            "amount": "0.02",
+            "currency": "BRL"
+          },
+          "plans": [
+            {
+              "count": 1,
+              "groups": [
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "0.02",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -333,6 +989,39 @@ export const examplePage: ProductPage = {
         "parentId": 100,
         "displayOrder": 0,
         "imageUrl": null
+      },
+      "commercial": {
+        "demonstrative": true,
+        "status": "AVAILABLE",
+        "referencePrice": null,
+        "discountPercent": null,
+        "pix": {
+          "total": {
+            "amount": "0.03",
+            "currency": "BRL"
+          },
+          "discountPercent": "0"
+        },
+        "card": {
+          "total": {
+            "amount": "0.03",
+            "currency": "BRL"
+          },
+          "plans": [
+            {
+              "count": 1,
+              "groups": [
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "0.03",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -363,6 +1052,39 @@ export const examplePage: ProductPage = {
         "parentId": 100,
         "displayOrder": 0,
         "imageUrl": null
+      },
+      "commercial": {
+        "demonstrative": true,
+        "status": "AVAILABLE",
+        "referencePrice": null,
+        "discountPercent": null,
+        "pix": {
+          "total": {
+            "amount": "0.04",
+            "currency": "BRL"
+          },
+          "discountPercent": "0"
+        },
+        "card": {
+          "total": {
+            "amount": "0.04",
+            "currency": "BRL"
+          },
+          "plans": [
+            {
+              "count": 1,
+              "groups": [
+                {
+                  "quantity": 1,
+                  "amount": {
+                    "amount": "0.04",
+                    "currency": "BRL"
+                  }
+                }
+              ]
+            }
+          ]
+        }
       }
     }
   ],
@@ -501,7 +1223,7 @@ export const examplePage: ProductPage = {
   ]
 };
 export const exampleDetail: ProductDetail = {
-    description: null,
+  "description": null,
   "product": {
     "id": 1,
     "name": "Processador Aurora 100",
@@ -536,6 +1258,206 @@ export const exampleDetail: ProductDetail = {
       "parentId": 100,
       "displayOrder": 0,
       "imageUrl": null
+    },
+    "commercial": {
+      "demonstrative": true,
+      "status": "AVAILABLE",
+      "referencePrice": {
+        "amount": "199.99",
+        "currency": "BRL"
+      },
+      "discountPercent": "10.5",
+      "pix": {
+        "total": {
+          "amount": "170.04",
+          "currency": "BRL"
+        },
+        "discountPercent": "5"
+      },
+      "card": {
+        "total": {
+          "amount": "178.99",
+          "currency": "BRL"
+        },
+        "plans": [
+          {
+            "count": 1,
+            "groups": [
+              {
+                "quantity": 1,
+                "amount": {
+                  "amount": "178.99",
+                  "currency": "BRL"
+                }
+              }
+            ]
+          },
+          {
+            "count": 2,
+            "groups": [
+              {
+                "quantity": 1,
+                "amount": {
+                  "amount": "89.50",
+                  "currency": "BRL"
+                }
+              },
+              {
+                "quantity": 1,
+                "amount": {
+                  "amount": "89.49",
+                  "currency": "BRL"
+                }
+              }
+            ]
+          },
+          {
+            "count": 3,
+            "groups": [
+              {
+                "quantity": 1,
+                "amount": {
+                  "amount": "59.67",
+                  "currency": "BRL"
+                }
+              },
+              {
+                "quantity": 2,
+                "amount": {
+                  "amount": "59.66",
+                  "currency": "BRL"
+                }
+              }
+            ]
+          },
+          {
+            "count": 4,
+            "groups": [
+              {
+                "quantity": 3,
+                "amount": {
+                  "amount": "44.75",
+                  "currency": "BRL"
+                }
+              },
+              {
+                "quantity": 1,
+                "amount": {
+                  "amount": "44.74",
+                  "currency": "BRL"
+                }
+              }
+            ]
+          },
+          {
+            "count": 5,
+            "groups": [
+              {
+                "quantity": 4,
+                "amount": {
+                  "amount": "35.80",
+                  "currency": "BRL"
+                }
+              },
+              {
+                "quantity": 1,
+                "amount": {
+                  "amount": "35.79",
+                  "currency": "BRL"
+                }
+              }
+            ]
+          },
+          {
+            "count": 6,
+            "groups": [
+              {
+                "quantity": 1,
+                "amount": {
+                  "amount": "29.84",
+                  "currency": "BRL"
+                }
+              },
+              {
+                "quantity": 5,
+                "amount": {
+                  "amount": "29.83",
+                  "currency": "BRL"
+                }
+              }
+            ]
+          },
+          {
+            "count": 7,
+            "groups": [
+              {
+                "quantity": 7,
+                "amount": {
+                  "amount": "25.57",
+                  "currency": "BRL"
+                }
+              }
+            ]
+          },
+          {
+            "count": 8,
+            "groups": [
+              {
+                "quantity": 3,
+                "amount": {
+                  "amount": "22.38",
+                  "currency": "BRL"
+                }
+              },
+              {
+                "quantity": 5,
+                "amount": {
+                  "amount": "22.37",
+                  "currency": "BRL"
+                }
+              }
+            ]
+          },
+          {
+            "count": 9,
+            "groups": [
+              {
+                "quantity": 7,
+                "amount": {
+                  "amount": "19.89",
+                  "currency": "BRL"
+                }
+              },
+              {
+                "quantity": 2,
+                "amount": {
+                  "amount": "19.88",
+                  "currency": "BRL"
+                }
+              }
+            ]
+          },
+          {
+            "count": 10,
+            "groups": [
+              {
+                "quantity": 9,
+                "amount": {
+                  "amount": "17.90",
+                  "currency": "BRL"
+                }
+              },
+              {
+                "quantity": 1,
+                "amount": {
+                  "amount": "17.89",
+                  "currency": "BRL"
+                }
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "images": [
