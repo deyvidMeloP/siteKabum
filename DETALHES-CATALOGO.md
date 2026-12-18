@@ -14,7 +14,7 @@ Nome completo, ID, fabricante e logo opcional vêm do DTO. Breadcrumbs usam o ca
 
 Valores monetários são strings do backend. advertisedPrice usa CatalogMoneyPipe e não recalcula descontos. Nulo é indisponível; desconto inválido/zero não cria chamada promocional. O preço base e medidas são formatados sem Number, preservando precisão. Estoque zero é indisponível e desconhecido é explicitamente não informado. A quantidade fica entre um e o estoque positivo conhecido; sem estoque conhecido/positivo fica em zero. Ela não persiste, não reserva e reinicia no próximo produto.
 
-Compra, carrinho, favoritos, Prime/cartão/parcelamento, CEP, frete e ofertas alternativas estão indisponíveis. Não há escrita comercial nem simulação de sucesso, avaliações inventadas ou vendedor inferido de delivery.
+O carrinho de visitante permite adicionar e editar quantidades, conforme CARRINHO.md. Pix e cartão seguem PRECOS-CONDICOES.md. Checkout, favoritos, Prime, CEP, frete e ofertas alternativas continuam indisponíveis. Não há escrita comercial nem simulação de sucesso, avaliações inventadas ou vendedor inferido de delivery.
 
 Atributos enum múltiplo, número/unidade e texto são dinâmicos, sem grupos inventados por nome. Não há metadado de grupo suficiente para agrupar. Descrição é texto puro independente, interpolado com segurança e quebras preservadas; ausência tem mensagem própria. O backend exige 09 já consolidada no laboratório aprovado, juntamente com 05/07/08. Confirme identidade e presença antes de iniciar; não reaplique scripts ou fixtures.
 

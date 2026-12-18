@@ -57,3 +57,5 @@ CatalogCarousel está em catalog/shared e registra os elementos Swiper pelo paco
 Builds escrevem por padrão em dist/site_venda; docs não é alvo de build. Nenhuma exclusão local de docs integra a proposta. Testes incluem todas as suítes restantes em tsconfig.ui.spec.json. A saída externa contém evidências reais e limites; não há ativação de produção.
 
 Condições globais demonstrativas de Pix/cartão e parcelas: [PRECOS-CONDICOES.md](PRECOS-CONDICOES.md). Os valores são calculados pelo backend; o anunciado continua o preço principal e dos filtros.
+
+Carrinho de visitante: consulta limitada POST /api/catalog/cart/quote, persistência somente de IDs/quantidades e totais atuais calculados no backend. Ver CARRINHO.md. Não há checkout ou pedido.
