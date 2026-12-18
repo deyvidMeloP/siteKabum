@@ -1,3 +1,5 @@
+import { CartItem, CartQuote } from './cart-contracts';
+import { validCartItems, validCartQuote } from './cart/cart-validation';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, defer, map, shareReplay, throwError } from 'rxjs';
@@ -56,6 +58,14 @@ export class CatalogApiService {
     facets(id: number, state: FilterState): Observable<FacetResponse> {
         const params = catalogQuery({ ...state, categoryId: null });
         return this.read('/categories/' + id + '/facets', validFacets, new HttpParams({ fromObject: params }));
+    }
+    quoteCart(items: readonly CartItem[]): Observable<CartQuote> {
+        const requested = items.map(x => ({ productId: x.productId, quantity: x.quantity }));
+        if (!this.enabled || !validCartItems(requested)) return throwError(() => new Error('Carrinho indisponível ou inválido.'));
+        return this.http.post<unknown>(this.base + '/catalog/cart/quote', { items: requested }).pipe(map(value => {
+            if (!validCartQuote(value, requested)) throw new CatalogProtocolError('A API retornou dados de carrinho inválidos.');
+            return value;
+        }));
     }
     registerVisit(id: number): Observable<void> {
         return this.enabled ? this.http.post<void>(this.base + '/products/' + id + '/visits', null) : throwError(() => new Error('Catálogo experimental desativado.'));
