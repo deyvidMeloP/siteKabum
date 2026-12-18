@@ -26,3 +26,5 @@ app-catalog-product-search { flex:1; min-width:0; }
     .account, .cart span, .departments-toggle, .experimental { display: none; }
     .shortcut-bar a { padding: 9px 12px; font-size: 10px; }
 }
+
+.cart{text-decoration:none;color:inherit}.cart:focus-visible{outline:3px solid #ff8600;outline-offset:3px}

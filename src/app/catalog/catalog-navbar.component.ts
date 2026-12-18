@@ -1,3 +1,4 @@
+import { CatalogCartService } from './cart/catalog-cart.service';
 import { AsyncPipe } from '@angular/common';
 import { Component, DestroyRef, ViewChild, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -16,6 +17,7 @@ import { CatalogProductSearchComponent } from './catalog-product-search.componen
     styleUrl: './catalog-navbar.component.css'
 })
 export class CatalogNavbarComponent {
+    readonly cart = inject(CatalogCartService);
     private readonly api = inject(CatalogApiService);
     private readonly router = inject(Router);
     private readonly refresh = new Subject<void>();

@@ -1,3 +1,5 @@
+import { CatalogCartService } from './cart/catalog-cart.service';
+import { ProductCard } from './catalog-contracts';
 import { CommonModule } from '@angular/common';
 import { AfterRenderRef, Component, DestroyRef, ElementRef, Injector, ViewChild, afterNextRender, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -29,6 +31,12 @@ type ProductView = {
     styleUrl: './catalog-product.component.css'
 })
 export class CatalogProductComponent {
+    private readonly cart = inject(CatalogCartService);
+    cartError = '';
+    addToCart(product: ProductCard, quantity: number): void {
+        this.cartError = this.cart.add(product.id, quantity, product.stockQuantity ?? 0);
+        if (!this.cartError) void this.router.navigate(['/cart']);
+    }
     private readonly api = inject(CatalogApiService);
     private readonly route = inject(ActivatedRoute);
     private readonly router = inject(Router);

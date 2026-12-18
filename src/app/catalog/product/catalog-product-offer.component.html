@@ -5,9 +5,9 @@
         @if (product.stockQuantity !== null) { <p class="stock">Estoque informado: {{ product.stockQuantity }} un.</p> }
         <app-catalog-prices [product]="product" />
         <div class="quantity"><span>Quantidade</span><div><button type="button" aria-label="Diminuir quantidade" [disabled]="quantity <= 1" (click)="changeQuantity(-1)">−</button><output aria-live="polite" aria-label="Quantidade selecionada">{{ quantity }}</output><button type="button" aria-label="Aumentar quantidade" [disabled]="quantity >= limit" (click)="changeQuantity(1)">＋</button></div></div>
-        <button class="buy" type="button" disabled>COMPRA INDISPONÍVEL</button>
+        <button class="buy" type="button" [disabled]="product.commercial.status !== 'AVAILABLE' || quantity < 1" (click)="addToCart.emit(quantity)">ADICIONAR AO CARRINHO</button>
         <p class="demo">A quantidade selecionada não reserva estoque.</p>
-        <div class="commercial"><button type="button" disabled>Carrinho indisponível</button><button type="button" disabled>Favoritos indisponíveis</button></div>
+        <div class="commercial"><button type="button" disabled>Favoritos indisponíveis</button></div>
         <details><summary>Pagamento e entrega</summary><p>Prime, consulta de CEP, frete e ofertas alternativas continuam indisponíveis.</p></details>
     </div>
 </section>

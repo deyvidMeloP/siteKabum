@@ -1,0 +1,46 @@
+<main class="cart-page">
+    <h1 #heading tabindex="-1">Meu carrinho</h1>
+    <p class="limits">Até 20 produtos distintos e 99 unidades por produto. Os itens não reservam estoque.</p>
+    @if (cart.notice) { <p role="status">{{ cart.notice }}</p> }
+    @if (error) { <p role="alert">{{ error }}</p> }
+    @if (view$ | async; as view) {
+        @if (!cart.items.length) { <section class="empty"><h2>Seu carrinho está vazio</h2><a routerLink="/catalog">Explorar o catálogo</a></section> }
+        @else {
+            @if (view.status === 'loading') { <p role="status">Atualizando preços e disponibilidade…</p> }
+            @if (view.status === 'error') { <p role="alert">{{ view.error }}</p><button type="button" (click)="retry()">Tentar novamente</button> }
+            <div class="cart-layout">
+                <ul class="cart-items" [attr.aria-busy]="view.status === 'loading'">
+                    @for (item of cart.items; track item.productId) {
+                        <li [attr.data-cart-product-id]="item.productId">
+                            @if (line(view.quote, item.productId); as current) {
+                                @if (current.product; as product) {
+                                    <a class="item-product" [routerLink]="['/catalog/products', item.productId]">@if (product.imageUrl) { <img [src]="product.imageUrl" alt="" width="100" height="100"> }<strong>{{ product.name }}</strong></a>
+                                    <p>Preço unitário anunciado: <span>{{ product.advertisedPrice.amount | catalogMoney }}</span></p>
+                                    @if (product.commercial.pix) { <p>Pix por unidade: {{ product.commercial.pix.total.amount | catalogMoney }}</p> }
+                                } @else { <h2>Produto {{ item.productId }}</h2> }
+                                @if (current.status !== 'READY') { <p class="item-problem" role="status">{{ message(current) }}</p> }
+                                @if (current.status === 'QUANTITY_EXCEEDS_STOCK' && current.maxQuantity) { <button type="button" class="correct-quantity" (click)="change(item.productId, '' + current.maxQuantity)">Usar {{ current.maxQuantity }} unidades disponíveis</button> }
+                                @if (current.advertisedTotal) { <p>Total anunciado do item: <strong class="line-total">{{ current.advertisedTotal.amount | catalogMoney }}</strong></p> }
+                                @if (current.pixTotal) { <p>Total Pix do item: {{ current.pixTotal.amount | catalogMoney }}</p> }
+                            } @else { <h2>Produto {{ item.productId }}</h2> }
+                            <div class="item-actions"><label>Quantidade de {{ item.productId }}<input #quantity type="number" min="1" max="99" step="1" [value]="item.quantity" [attr.aria-label]="'Quantidade do produto ' + item.productId" (change)="change(item.productId, quantity.value)"></label><button type="button" class="remove-item" [attr.aria-label]="'Remover produto ' + item.productId" (click)="remove(item.productId, heading)">Remover</button></div>
+                        </li>
+                    }
+                </ul>
+                <section class="summary" aria-label="Resumo do carrinho">
+                    <h2>Resumo</h2>
+                    @if (view.quote?.totals; as totals) {
+                        <p>Total anunciado <strong class="cart-total">{{ totals.advertised.amount | catalogMoney }}</strong></p>
+                        @if (totals.pix) { <p>Total no Pix <strong class="cart-pix">{{ totals.pix.amount | catalogMoney }}</strong></p> }
+                        @if (totals.card; as card) {
+                            <p>Total no cartão <strong>{{ card.total.amount | catalogMoney }}</strong></p>
+                            <label>Parcelamento sem juros<select #plans aria-label="Parcelamento do carrinho" (change)="selectedPlan = +plans.value">@for (plan of card.plans; track plan.count) { <option [value]="plan.count" [selected]="plan.count === selectedPlan">{{ plan.count }} pagamento(s)</option> }</select></label>
+                            @for (plan of card.plans; track plan.count) { @if (plan.count === selectedPlan) { <p class="cart-installments" aria-live="polite">@for (group of plan.groups; track $index) { <span>{{ group.quantity }} × {{ group.amount.amount | catalogMoney }}@if (!$last) { + }</span> }</p> } }
+                        }
+                    } @else if (view.quote?.status === 'BLOCKED') { <p role="status">Resolva os itens indisponíveis para consultar o total completo.</p> }
+                    <a routerLink="/catalog">Continuar comprando</a>
+                </section>
+            </div>
+        }
+    }
+</main>

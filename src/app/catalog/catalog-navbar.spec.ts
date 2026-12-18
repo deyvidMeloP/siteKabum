@@ -102,9 +102,10 @@ describe('Navbar do catálogo experimental', () => {
         fixture.detectChanges();
         expect(trigger().getAttribute('aria-expanded')).toBe('false');
     });
-    it('não apresenta carrinho ou conta como recursos comerciais ativos', () => {
+    it('habilita carrinho e mantém conta indisponível', () => {
         load();
-        expect(fixture.nativeElement.querySelector('.cart').disabled).toBeTrue();
+        expect(fixture.nativeElement.querySelector('.cart').getAttribute('href')).toBe('/cart');
+        expect(fixture.nativeElement.querySelector('.cart').getAttribute('aria-label')).toContain('unidades');
         expect(fixture.nativeElement.querySelector('.account').textContent).toContain('Indisponível');
         expect(fixture.nativeElement.querySelector('.category-toggle').textContent).toContain('BUSCAR CATEGORIAS');
     });

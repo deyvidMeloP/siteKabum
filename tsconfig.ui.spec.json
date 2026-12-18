@@ -22,6 +22,7 @@
     "src/app/catalog/shared/campaign-clock.spec.ts",
     "src/app/catalog/shared/catalog-carousel.spec.ts",
     "src/**/*.d.ts",
-    "src/app/catalog/shared/catalog-prices.spec.ts"
+    "src/app/catalog/shared/catalog-prices.spec.ts",
+    "src/app/catalog/cart/catalog-cart.spec.ts"
   ]
 }

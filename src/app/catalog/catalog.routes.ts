@@ -1,3 +1,4 @@
+import { CatalogCartComponent } from './cart/catalog-cart.component';
 import { Routes, UrlMatcher } from '@angular/router';
 import { CatalogLayoutComponent } from './catalog-layout.component';
 import { CatalogPageComponent } from './catalog-page.component';
@@ -13,6 +14,7 @@ export const CATALOG_ROUTES: Routes = [{
         { path: '', redirectTo: 'home', pathMatch: 'full' },
         { path: 'home', component: CatalogHomeComponent },
         { path: 'catalog', component: CatalogPageComponent },
+        { path: 'cart', component: CatalogCartComponent },
         { path: 'catalog/products/:id', component: CatalogProductComponent },
         { matcher: legacyCatalogMatcher, component: CatalogUnavailableComponent, data: { legacy: true } },
         { path: '**', component: CatalogUnavailableComponent }

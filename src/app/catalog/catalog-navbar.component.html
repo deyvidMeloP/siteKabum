@@ -5,7 +5,7 @@
             <a class="brand" routerLink="/home" aria-label="Kabum, Home"><img src="https://static.kabum.com.br/conteudo/icons/logo.svg" alt="KaBuM!" width="150" height="50"></a>
             <app-catalog-product-search [appliedQuery]="appliedQuery"></app-catalog-product-search>
             <div class="account"><span aria-hidden="true">♙</span><div>Minha conta<small>Indisponível</small></div></div>
-            <button class="cart" type="button" disabled aria-label="Carrinho indisponível"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4m10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4M1 2v2h2l3 9-1 2c-1 2 0 3 2 3h13v-2H7l1-2h9l5-9H5L4 2z"/></svg><span>Carrinho<small>Indisponível</small></span></button>
+            <a class="cart" routerLink="/cart" [attr.aria-label]="'Carrinho: ' + cart.totalQuantity + ' unidades'"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4m10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4M1 2v2h2l3 9-1 2c-1 2 0 3 2 3h13v-2H7l1-2h9l5-9H5L4 2z"/></svg><span>Carrinho<small>{{ cart.totalQuantity }} unidades</small></span></a>
         </div>
         <nav class="shortcut-bar" aria-label="Navegação do catálogo">
             <button #departments type="button" class="departments-toggle" aria-haspopup="dialog" [attr.aria-expanded]="menuOpen" (click)="open(departments)">DEPARTAMENTOS <span aria-hidden="true">⌄</span></button>
